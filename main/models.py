@@ -6,8 +6,6 @@ class User(AbstractUser):
     pass
 
 class Post(models.Model):
-    class Meta:
-        ordering = ["-post_at"]
     text = models.TextField(
         verbose_name="本文",
         max_length=200,
@@ -16,14 +14,16 @@ class Post(models.Model):
         verbose_name="投稿画面",
         upload_to="posts",
     )
-    post_at = models.ForeignKey(
+    post_at = models.DateTimeField(
         auto_now_add=True,
     )
-    post_by = models.DateTimeField(
+    post_by = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
         related_name="posts",
     )
+    class Meta:
+        ordering = ["-post_at"]
 
 class ChatRoom(models.Model):
     user1 = models.ForeignKey(
@@ -44,14 +44,14 @@ class ChatRoom(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fiels=["user1","user2"],
+                fields=["user1","user2"],
                 name="unique_chat_room",
             ),
             models.CheckConstraint(
                 check=models.Q(user1__lt=models.F("user2")),
                 name="unique_chat_room_users",
             ),
-        ],
+        ]
 
 
 
