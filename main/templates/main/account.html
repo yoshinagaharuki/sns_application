@@ -1,1 +1,23 @@
-<h1>アカウント</h1>
+{% extends "main/base.html" %}
+
+{% block title %}{{ account_user.username }}のアカウント{% endblock %}
+
+{% block content %}
+<section class="account-profile">
+    <h1>{{ account_user.username }}</h1>
+</section>
+{# ここから投稿画像の一覧を表示する部分を追加 #}
+<section class="account-posts">
+    <h2>投稿</h2>
+    <div class="account-post-list">
+        {% for post in posts %}
+            <article class="account-post">
+                <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
+            </article>
+        {% empty %}
+            <p class="empty-posts">まだ投稿がありません</p>
+        {% endfor %}
+    </div>
+</section>
+{# ここまで #}
+{% endblock %}
