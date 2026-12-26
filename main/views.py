@@ -4,7 +4,11 @@ from .models import Chat, ChatRoom, Post, User
 
 @login_required
 def home(request):
-    return render(request, "main/home.html")
+    posts = Post.objects.all()
+    context = {
+        "posts" : posts
+    }
+    return render(request, "main/home.html", context)
 @login_required
 def post(request):
     return render(request, "main/post.html")
@@ -26,4 +30,41 @@ def chat_list(request):
     return render(request, "main/chat_list.html", context)
 @login_required
 def chat_room(request, user_id):
-    return render(request, "main/chat_room.html")
+    chat_partner = get_object_or_404(User, pk=user_id)
+
+    if chat_partner == request.user:
+        return redirect("chat_list")
+
+    user1_id, user2_id = sorted([request.user.pk, chat_partner.pk])
+    room, created = ChatRoom.objects.get_or_create(
+        user1_id=user1_id,
+        user2_id=user2_id,
+    )
+
+    text = ""
+    error = None
+
+    if request.method == "POST":
+        text = request.POST.get("text", "").strip()
+
+        if not text:
+            error = "チャットを入力してください"
+        elif len(text) > 500:
+            error = "チャットが長すぎます"
+        else:
+            Chat.objects.create(
+                content=text,
+                room=room,
+                sent_by=request.user,
+            )
+            return redirect("chat_room", user_id=chat_partner.pk)
+
+    chats = room.chats.all()
+
+    context = {
+        "chat_partner": chat_partner,
+        "chats": chats,
+        "text": text,
+        "error": error,
+    }
+    return render(request, "main/chat_room.html", context)
