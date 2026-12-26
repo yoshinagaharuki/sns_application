@@ -10,6 +10,12 @@ def post(request):
     return render(request, "main/post.html")
 @login_required
 def account(request, user_id):
+    account_user=get_object_or_404(User, pk=id)
+    posts=Post.objects.filter(post_by=account_user)
+    context={
+        "account_user":account_user,
+        "posts":posts,
+    }
     return render(request, "main/account.html")
 @login_required
 def chat_list(request):
