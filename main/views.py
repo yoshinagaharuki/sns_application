@@ -10,8 +10,33 @@ def home(request):
     }
     return render(request, "main/home.html", context)
 @login_required
-def post(request):
-    return render(request, "main/post.html")
+def post_form(request):
+    text = ""
+    error = None
+
+    if request.method == "POST":
+        text = request.POST.get("text", "").strip()
+        image = request.FILES.get("image")
+
+        if not image:
+            error = "投稿には画像が必要です"
+        elif not text:
+            error = "投稿文を入力してください"
+        elif len(text) > 200:
+            error = "投稿文は200文字以内で入力してください"
+        else:
+            Post.objects.create(
+                text=text,
+                image=image,
+                post_by=request.user,
+            )
+            return redirect("home")
+
+    context = {
+        "text": text,
+        "error": error,
+    }
+    return render(request, "main/post_form.html", context)
 @login_required
 def account(request, user_id):
     account_user=get_object_or_404(User, pk=id)
