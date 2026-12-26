@@ -13,7 +13,11 @@ def account(request, user_id):
     return render(request, "main/account.html")
 @login_required
 def chat_list(request):
-    return render(request, "main/chat_list.html")
+    users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    context = {
+        "users": users,
+    }
+    return render(request, "main/chat_list.html", context)
 @login_required
 def chat_room(request, user_id):
     return render(request, "main/chat_room.html")
