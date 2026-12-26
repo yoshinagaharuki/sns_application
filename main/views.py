@@ -39,13 +39,13 @@ def post_form(request):
     return render(request, "main/post_form.html", context)
 @login_required
 def account(request, user_id):
-    account_user=get_object_or_404(User, pk=id)
+    account_user=get_object_or_404(User, pk=user_id)
     posts=Post.objects.filter(post_by=account_user)
     context={
         "account_user":account_user,
         "posts":posts,
     }
-    return render(request, "main/account.html")
+    return render(request, "main/account.html", context)
 @login_required
 def chat_list(request):
     users = User.objects.exclude(pk=request.user.pk).order_by("username")
