@@ -170,12 +170,12 @@ img {
     content: "👤";
     font-size: 1.45rem;
     line-height: 1;
+    transition: transform 0.2s ease;
 }
 
-/* カーソルを合わせると「嫌！」と拒否する */
+/* カーソルを合わせると少し拡大 */
 .footer-nav .nav-account:hover::before {
-    content: "🙅";
-    animation: nav-account-dislike 0.45s ease;
+    transform: scale(1.15);
 }
 
 .footer-nav .nav-account:hover {
@@ -187,15 +187,6 @@ img {
 
 .footer-nav .nav-account:active {
     transform: scale(0.92);
-}
-
-/* 嫌がってブルブルするアニメーション */
-@keyframes nav-account-dislike {
-    0%, 100% { transform: translateX(0) rotate(0); }
-    20% { transform: translateX(-5px) rotate(-10deg); }
-    40% { transform: translateX(5px) rotate(10deg); }
-    60% { transform: translateX(-3px) rotate(-6deg); }
-    80% { transform: translateX(3px) rotate(6deg); }
 }
 
 /* --- モーションを減らす設定の人向け --- */
