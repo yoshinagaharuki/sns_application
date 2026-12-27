@@ -28,9 +28,9 @@
                 // サーバーから返ってきた結果を画面に反映する
                 button.classList.toggle("is-liked", data.is_liked);
                 if (data.is_liked) {
-                    button.textContent = "♥";
+                    button.textContent = "👍";
                 } else {
-                    button.textContent = "♡";
+                    button.textContent = "👍";
                 }
                 count.textContent = data.like_count;
             // 通信に失敗したときの処理（catch）と、最後に必ず実行する処理（finally）を追加

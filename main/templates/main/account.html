@@ -4,7 +4,11 @@
 
 {% block content %}
 <section class="account-profile">
-    <h1>{{ account_user.username }}</h1>
+    <div class="account-avatar" aria-hidden="true">👤</div>
+    <div class="account-info">
+        <h1>{{ account_user.username }}さん</h1>
+        <p class="account-post-count">投稿 {{ posts|length }}件</p>
+    </div>
 </section>
 {# ここから投稿画像の一覧を表示する部分を追加 #}
 <section class="account-posts">

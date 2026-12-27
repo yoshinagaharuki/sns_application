@@ -141,6 +141,63 @@ img {
     transform: scale(0.97);
 }
 
+/* --- 中央のアカウントボタン（小さな丸ボタン） --- */
+.footer-nav .nav-account {
+    position: relative;
+    top: -16px;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-nav .nav-account::before {
+    content: "👤";
+    font-size: 1.45rem;
+    line-height: 1;
+}
+
+/* カーソルを合わせると「嫌！」と拒否する */
+.footer-nav .nav-account:hover::before {
+    content: "🙅";
+    animation: nav-account-dislike 0.45s ease;
+}
+
+.footer-nav .nav-account:hover {
+    color: #ffffff;
+    background: var(--gradient-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(236, 72, 153, 0.5);
+}
+
+.footer-nav .nav-account:active {
+    transform: scale(0.92);
+}
+
+/* 嫌がってブルブルするアニメーション */
+@keyframes nav-account-dislike {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(-5px) rotate(-10deg); }
+    40% { transform: translateX(5px) rotate(10deg); }
+    60% { transform: translateX(-3px) rotate(-6deg); }
+    80% { transform: translateX(3px) rotate(6deg); }
+}
+
 /* --- モーションを減らす設定の人向け --- */
 @media (prefers-reduced-motion: reduce) {
     html {

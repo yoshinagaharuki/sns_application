@@ -11,13 +11,13 @@
 <section class="chat-room-section">
     <div class="chat-room-header">
         <a href="{% url 'chat_list' %}">戻る</a>
-        <h1>{{ chat_partner.username }}</h1>
+        <h1>{{ chat_partner.username }}さん</h1>
     </div>
 
     <div class="chat-messages">
         {% for chat in chats %}
             <div class="chat-message{% if chat.sent_by == request.user %} my-message{% endif %}">
-                <span class="chat-sender">{{ chat.sent_by.username }}</span>
+                <span class="chat-sender">{{ chat.sent_by.username }}さん</span>
                 <p class="chat-content">{{ chat.content|linebreaksbr }}</p>
                 <time datetime="{{ chat.chat_at|date:'c' }}" class="chat-time">
                     {{ chat.chat_at|date:"Y年n月j日 H:i" }}

@@ -14,29 +14,17 @@
     overflow: hidden;
     display: grid;
     grid-template-columns: 42% 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
         "image header"
-        "image caption";
+        "image caption"
+        "image like";
     align-items: stretch;
     background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.post-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(14px 14px at 90% 12%, rgba(255, 201, 60, 0.5) 0 38%, transparent 62%),
-        radial-gradient(10px 10px at 8% 70%, rgba(61, 225, 255, 0.45) 0 38%, transparent 62%);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    z-index: 2;
 }
 
 .post-card:hover {
@@ -121,6 +109,54 @@
     overflow-wrap: anywhere;
 }
 
+/* --- いいねボタン（右側・キャプションの下） --- */
+.post-like {
+    grid-area: like;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 4px 16px 16px;
+}
+
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(27, 31, 42, 0.06);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.like-button:hover {
+    transform: translateY(-2px) scale(1.05);
+    border-color: #ec4899;
+}
+
+.like-button:active {
+    transform: scale(0.92);
+}
+
+.like-button.is-liked {
+    background: var(--gradient-accent);
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(236, 72, 153, 0.3);
+}
+
+.like-count {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
 /* --- 投稿がないとき --- */
 .empty-posts {
     padding: 64px 24px;
@@ -148,20 +184,21 @@
     color: var(--color-text-muted);
 }
 
-/* --- 新規投稿ボタン（+） --- */
+/* --- 新規投稿ボタン --- */
 .post-create {
     position: fixed;
     right: max(20px, calc((100vw - 720px) / 2 - 84px));
     bottom: 100px;
     z-index: 55;
-    display: grid;
-    place-items: center;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    font-size: 2.1rem;
-    font-weight: 400;
-    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
     color: #ffffff;
     background: linear-gradient(135deg, #ff2e97 0%, #ff8a00 100%);
     border: 3px solid #ffffff;
@@ -170,7 +207,7 @@
 }
 
 .post-create:hover {
-    transform: translateY(-3px) scale(1.06) rotate(8deg);
+    transform: translateY(-3px) scale(1.03);
     box-shadow: 0 14px 38px rgba(255, 46, 151, 0.55);
 }
 
@@ -206,11 +243,14 @@
         font-size: 1rem;
     }
 
+    .post-like {
+        padding: 4px 12px 14px;
+    }
+
     .post-create {
-        right: 18px;
+        right: 16px;
         bottom: 92px;
-        width: 54px;
-        height: 54px;
-        font-size: 1.8rem;
+        padding: 12px 18px;
+        font-size: 0.9rem;
     }
 }

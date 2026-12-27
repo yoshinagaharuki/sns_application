@@ -9,15 +9,42 @@
 
 {% block extra_js %}
 <script src="{% static 'main/js/like.js' %}"></script>
-{% endblock  %}
+{% endblock %}
 
 {% block content %}
+<form method="get" action="{% url 'home' %}" class="search-form">
+    <input
+        type="search"
+        name="q"
+        value="{{ query }}"
+        placeholder="投稿を検索..."
+        aria-label="投稿を検索"
+        class="search-input"
+    >
+    <select name="sort" aria-label="並べ替え" class="sort-select" onchange="this.form.submit()">
+        <option value="new"{% if sort == "new" %} selected{% endif %}>新しい順</option>
+        <option value="old"{% if sort == "old" %} selected{% endif %}>古い順</option>
+        <option value="popular"{% if sort == "popular" %} selected{% endif %}>いいねが多い順</option>
+        <option value="popular_today"{% if sort == "popular_today" %} selected{% endif %}>今日のいいね順</option>
+    </select>
+    <button type="submit" class="search-button">検索</button>
+    {% if query or sort != "new" %}
+        <a href="{% url 'home' %}" class="search-clear">クリア</a>
+    {% endif %}
+</form>
+
+{% if query or sort != "new" %}
+    <p class="search-summary">
+        {% if query %}「{{ query }}」の検索結果・{% endif %}{{ sort_label }}（{{ posts|length }}件）
+    </p>
+{% endif %}
+
 <div class="post-list">
     {% for post in posts %}
         <article class="post-card">
             <div class="post-header">
                 <a href="{% url 'account' post.post_by.pk %}" class="post-user">
-                    {{ post.post_by.username }}
+                    {{ post.post_by.username }}さん
                 </a>
                 <time datetime="{{ post.post_at|date:'c' }}">
                     {{ post.post_at|date:"Y年n月j日 H:i" }}
@@ -30,17 +57,25 @@
             <form method="post" action="{% url 'like' post.pk %}" class="post-like">
                 {% csrf_token %}
                 <button type="submit" class="like-button{% if post.pk in liked_post_ids %} is-liked{% endif %}">
-                    {% if post.pk in liked_post_ids %}♥{% else %}♡{% endif %}
+                    {% if post.pk in liked_post_ids %}👍{% else %}👍{% endif %}
                 </button>
-                <span class="like-count">{{ post.likes.count }}</span>
+                <span class="like-count">{{ post.like_count }}</span>
             </form>
         </article>
     {% empty %}
         <section class="empty-posts">
-            <h2>まだ投稿がありません</h2>
-            <p>最初の写真を投稿してみましょう！</p>
+            {% if query %}
+                <h2>「{{ query }}」に一致する投稿が見つかりませんでした</h2>
+                <p>別のキーワードで試すか、<a href="{% url 'home' %}">すべての投稿</a>を表示してください。</p>
+            {% elif sort == "popular_today" %}
+                <h2>今日の投稿はまだありません</h2>
+                <p>最初の写真を投稿するか、<a href="{% url 'home' %}">すべての投稿</a>を表示してください。</p>
+            {% else %}
+                <h2>まだ投稿がありません</h2>
+                <p>最初の写真を投稿してみましょう！</p>
+            {% endif %}
         </section>
     {% endfor %}
 </div>
-<a href="{% url 'post' %}" class="post-create">+</a>
+<a href="{% url 'post' %}" class="post-create">投稿する</a>
 {% endblock %}

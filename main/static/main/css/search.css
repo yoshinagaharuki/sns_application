@@ -1,0 +1,135 @@
+/* =========================================
+   投稿検索フォームのスタイル（ホーム上部）
+   ========================================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #ec4899;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+}
+
+/* 並べ替えセレクトボックス */
+.sort-select {
+    flex: none;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: #ec4899;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+}
+
+.search-button {
+    flex: none;
+    padding: 11px 22px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.4);
+}
+
+.search-button:active {
+    transform: scale(0.96);
+}
+
+.search-clear {
+    flex: none;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-pill);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-clear:hover {
+    color: var(--color-text);
+    background: rgba(99, 102, 241, 0.10);
+}
+
+/* 検索結果の件数 */
+.search-summary {
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* 検索0件のときの「すべての投稿」リンク */
+.empty-posts a {
+    color: #ec4899;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* スマホ向け */
+@media (max-width: 600px) {
+    .search-form {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .search-input {
+        flex: 1 1 100%;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .sort-select {
+        flex: 1 1 auto;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .search-button {
+        flex: 0 0 auto;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+}
