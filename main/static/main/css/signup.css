@@ -1,0 +1,18 @@
+.login-form__label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    text-align: left;
+}
+
+.login-form__help {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.login-form__help ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
