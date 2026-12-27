@@ -37,21 +37,21 @@
     const imageInput = document.getElementById("image");
     const previewImage = document.getElementById("preview");
     let currentObjectUrl = null;
-
+    
     imageInput.addEventListener("change", () => {
         const file = imageInput.files[0];
-
+        
         if (currentObjectUrl) {
             URL.revokeObjectURL(currentObjectUrl);
             currentObjectUrl = null;
         }
-
+        
         if (!file) {
             previewImage.removeAttribute("src");
             previewImage.style.display = "none";
             return;
         }
-
+        
         currentObjectUrl = URL.createObjectURL(file);
         previewImage.src = currentObjectUrl;
         previewImage.style.display = "block";
