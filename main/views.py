@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
+from django.urls import reverse
 from .models import Chat, ChatRoom, Post, User, Like
 
 @login_required
@@ -54,9 +55,13 @@ def account(request, user_id):
     return render(request, "main/account.html", context)
 @login_required
 def chat_list(request):
+    keyword = request.GET.get("q", "").strip()  
     users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    if keyword:
+        users = users.filter(username__icontains=keyword)
     context = {
         "users": users,
+        "keyword": keyword, 
     }
     return render(request, "main/chat_list.html", context)
     
@@ -135,3 +140,25 @@ def like(request, post_id):
         )
     return redirect("home") 
 
+@login_required
+def user_search(request):
+    keyword = request.GET.get("q", "").strip()  
+    users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    if keyword:
+        users = users.filter(username__icontains=keyword)
+
+    results = []
+
+    for user in users:
+        results.append(
+            {
+                "username": user.username,
+                "url": reverse("chat_room", args=[user.pk]),
+            }
+        )
+    return JsonResponse({"users" :results})
+    context = {
+        "users": users,
+        "keyword": keyword, 
+    }
+    return render(request, "main/chat_list.html", context)
