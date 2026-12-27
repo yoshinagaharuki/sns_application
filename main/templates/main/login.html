@@ -1,0 +1,52 @@
+{% load static %}
+
+{% block extra_style %}
+<link rel="stylesheet" href="{% static 'main/css/login.css' %}">
+{% endblock %}
+
+{% block header_title %}ログイン{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <div class="login-container">
+        <!-- 左側：大きな見出しエリア -->
+        <section class="login-hero" aria-label="サービス紹介">
+            <h1 class="login-hero__title">あなたの毎日を、<br>もっとつながる場所へ。</h1>
+            <p class="login-hero__subtitle">
+                写真や記録をシェアして、大切な仲間とすぐにつながりましょう。
+            </p>
+        </section>
+
+        <!-- 右側：ログインフォームエリア -->
+        <section class="login-card" aria-label="ログインフォーム">
+            <h2 class="login-card__heading">ログイン</h2>
+
+            <form action="{% url 'login' %}" method="POST" class="login-form">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                <div class="login-form__error">
+                    ユーザー名またはパスワードが一致しません。
+                </div>
+                {% endif %}
+
+                <div class="login-form__field">
+                    <label for="{{ form.username.id_for_label }}" class="login-form__label">
+                        ユーザー名
+                    </label>
+                    {{ form.username }}
+                </div>
+
+                <div class="login-form__field">
+                    <label for="{{ form.password.id_for_label }}" class="login-form__label">
+                        パスワード
+                    </label>
+                    {{ form.password }}
+                </div>
+
+                <button type="submit" class="login-form__submit">ログイン</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

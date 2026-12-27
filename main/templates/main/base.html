@@ -8,6 +8,7 @@
         <title>{% block title %} sns_application {% endblock title %}</title>
         <link rel="stylesheet" href="{% static 'main/css/common.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+        <link rel="stylesheet" href="{% static 'main/css/home.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/chat.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/account.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/delete_confirm.css' %}">
@@ -34,6 +35,7 @@
         <main class="site-main" id="main-content" tabindex="-1">
             {% block content %}{% endblock %}
         </main>
+        {% if user.is_authenticated %}
         <footer class="site-footer">
             <nav class="footer-nav" aria-label="メインメニュー">
                 <a href="{% url 'home' %}">ホーム</a>
@@ -41,6 +43,7 @@
                 <a href="{% url 'chat_list' %}">チャット</a>
             </nav>
         </footer>
+        {% endif %}
 
         <script src="{% static 'main/js/base.js' %}"></script>
         {% block extra_js %}{% endblock %}

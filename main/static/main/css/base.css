@@ -351,6 +351,42 @@
     color: var(--color-text-muted);
 }
 
+/* --- 新規投稿ボタン --- */
+.post-create {
+    position: fixed;
+    right: 72px;
+    bottom: 100px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff2e97 0%, #ff8a00 100%);
+    border: 3px solid #ffffff;
+    box-shadow: var(--shadow-float);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-create:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.post-create:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.post-create:focus-visible {
+    outline: 3px solid rgba(255, 46, 151, 0.5);
+    outline-offset: 3px;
+}
+
 /* --- スマホ向け調整 --- */
 @media (max-width: 600px) {
     .site-main {
@@ -398,6 +434,13 @@
     .like-count {
         padding: 2px 7px;
         font-size: 0.76rem;
+    }
+
+    .post-create {
+        right: 40px;
+        bottom: 92px;
+        padding: 12px 18px;
+        font-size: 0.9rem;
     }
 }
 

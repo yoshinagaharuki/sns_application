@@ -48,12 +48,12 @@
 </div>
 <div class="post-list">
     {% for post in posts %}
-        <article class="post-card">
+        <article class="post-card" id="post-{{ post.pk }}">
             <div class="post-header">
                 <a href="{% url 'account' post.post_by.pk %}" class="post-user">
                     {{ post.post_by.username }}さん
                 </a>
-                <time datetime="{{ post.post_at|date:'c' }}" class="relative-time">
+                <time datetime="{{ post.post_at|date:'c' }}" class="relative-time" data-full="{{ post.post_at|date:'Y年n月j日 H:i' }}">
                     {{ post.post_at|date:"Y年n月j日 H:i" }}
                 </time>
             </div>

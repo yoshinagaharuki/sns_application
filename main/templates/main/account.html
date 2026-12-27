@@ -8,20 +8,15 @@
     <div class="account-info">
         <h1>{{ account_user.username }}さん</h1>
         <p class="account-post-count">投稿 {{ posts|length }}件</p>
-    <div class="account-avatar" aria-hidden="true">✦</div>
-    <div class="account-profile-info">
-        <p class="account-label">MY PAGE</p>
-        <h1>{{ account_user.username }}</h1>
-        <p class="account-subtitle">あなたの投稿をまとめてチェック</p>
     </div>
 </section>
-{# ここから投稿画像の一覧を表示する部分を追加 #}
+
 <section class="account-posts">
     <h2>投稿</h2>
     <div class="account-post-list">
         {% for post in posts %}
         <article class="account-post">
-            <a href="{% url 'home' %}" class="account-post-image">
+            <a href="{% url 'home' %}#post-{{ post.pk }}" class="account-post-image">
                 <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
             </a>
             <time datetime="{{ post.post_at|date:'c' }}" class="account-post-time">
@@ -35,7 +30,6 @@
             <p class="empty-posts">まだ投稿がありません</p>
         {% endfor %}
     </div>
-    <p class="account-post-count">全 <span class="account-post-count-number"></span> 枚</p>
 </section>
 {# ここまで #}
 {% endblock %}
