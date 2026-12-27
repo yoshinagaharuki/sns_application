@@ -83,11 +83,12 @@
     overflow: visible;
     display: grid;
     grid-template-columns: 42% 1fr;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
     grid-template-areas:
         "image header"
         "image caption"
-        "image like";
+        "image like"
+        "image comments";
     align-items: stretch;
     background: var(--color-surface);
     border: 2px solid var(--color-border);
