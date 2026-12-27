@@ -12,7 +12,12 @@
     <div class="account-post-list">
         {% for post in posts %}
             <article class="account-post">
-                <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
+                <a href="{% url 'home' %}" class="account-post-image">
+                    <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
+                </a>
+                <time datetime="{{ post.post_at|date:'c' }}" class="account-post-time">
+                    {{ post.post_at|date:"Y年n月j日 H:i" }}
+                </time>
             </article>
         {% empty %}
             <p class="empty-posts">まだ投稿がありません</p>

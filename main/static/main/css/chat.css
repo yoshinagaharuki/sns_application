@@ -1,0 +1,305 @@
+/* =========================================
+   チャット画面のスタイル（ギャル系デザイン）
+   ・チャット一覧（ユーザー選択）
+   ・チャットルーム（メッセージ・戻るボタン・送信フォーム）
+   ========================================= */
+
+/* --- チャット一覧（ユーザー選択） --- */
+.chat-list-section h1 {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.chat-list-section h1::before {
+    content: "💬 ";
+}
+
+.chat-user-list {
+    display: grid;
+    gap: 12px;
+}
+
+.chat-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* アイコン（仮のアバター） */
+.chat-user::before {
+    content: "";
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+}
+
+/* 右側の矢印 */
+.chat-user::after {
+    content: "→";
+    margin-left: auto;
+    color: #ec4899;
+    font-weight: 800;
+    transition: transform 0.2s ease;
+}
+
+.chat-user:hover {
+    transform: translateY(-3px);
+    border-color: rgba(236, 72, 153, 0.45);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.chat-user:hover::after {
+    transform: translateX(4px);
+}
+
+.chat-user:active {
+    transform: scale(0.98);
+}
+
+.empty-users {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px dashed rgba(236, 72, 153, 0.4);
+    border-radius: var(--radius-card);
+}
+
+/* --- チャットルーム --- */
+.chat-room-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* --- 上部（戻るボタン・相手の名前） --- */
+.chat-room-header {
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+}
+
+.chat-room-header a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    background: var(--gradient-accent);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-room-header a::before {
+    content: "←";
+}
+
+.chat-room-header a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.4);
+}
+
+.chat-room-header a:active {
+    transform: scale(0.96);
+}
+
+.chat-room-header h1 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --- メッセージ一覧 --- */
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    min-height: 40vh;
+    max-height: 56vh;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+/* 相手のメッセージ（左） */
+.chat-message {
+    align-self: flex-start;
+    max-width: 80%;
+    padding: 10px 14px 8px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(27, 31, 42, 0.05);
+}
+
+/* 自分のメッセージ（右・グラデーション） */
+.chat-message.my-message {
+    align-self: flex-end;
+    background: var(--gradient-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-sender {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ec4899;
+}
+
+.chat-message.my-message .chat-sender {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.chat-content {
+    margin: 2px 0 6px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.chat-time {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.chat-message.my-message .chat-time {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.empty-chats {
+    margin: auto;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+/* --- 送信フォーム --- */
+.chat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.chat-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chat-form label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.chat-form textarea {
+    width: 100%;
+    min-height: 88px;
+    padding: 12px 14px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.chat-form textarea:focus {
+    outline: none;
+    border-color: #ec4899;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+}
+
+.chat-form .primary-button {
+    align-self: flex-end;
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-form .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45);
+}
+
+.chat-form .primary-button:active {
+    transform: scale(0.96);
+}
+
+/* エラーメッセージ */
+.chat-room-section .form-alert {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d1176e;
+    background: rgba(255, 46, 151, 0.10);
+    border: 1px solid rgba(255, 46, 151, 0.35);
+    border-radius: 12px;
+}
+
+/* --- スマホ向け調整 --- */
+@media (max-width: 600px) {
+    .chat-messages {
+        max-height: 48vh;
+    }
+
+    .chat-message {
+        max-width: 86%;
+    }
+}
