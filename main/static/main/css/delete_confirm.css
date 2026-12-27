@@ -1,0 +1,150 @@
+/* =========================================
+   投稿削除の確認画面のスタイル
+   ・左に画像、右に文章のカード
+   ・2秒後に「はい／キャンセル」がふわっと現れる
+   ========================================= */
+
+.delete-confirm {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    grid-template-areas:
+        "image title"
+        "image text"
+        "image actions";
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+/* 左：投稿画像 */
+.delete-confirm img {
+    grid-area: image;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--gradient-soft);
+}
+
+/* 右：見出し */
+.delete-confirm h1 {
+    grid-area: title;
+    margin: 0;
+    padding: 20px 22px 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+/* 右：投稿本文 */
+.delete-confirm p {
+    grid-area: text;
+    margin: 0;
+    padding: 0 22px 12px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+/* 右：ボタン（2秒後にふわっと表示） */
+.delete-confirm form {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 22px 22px;
+    opacity: 0;
+    animation: delete-confirm-appear 0.8s ease 0.3s forwards;
+}
+
+/* ボタン共通 */
+.delete-confirm form button,
+.delete-confirm form a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    padding: 11px 22px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 「はい、削除する」＝赤 */
+.delete-confirm form button {
+    border: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+}
+
+.delete-confirm form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(225, 29, 72, 0.45);
+}
+
+/* 「キャンセル」＝白＋枠 */
+.delete-confirm form a {
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    box-shadow: 0 2px 6px rgba(27, 31, 42, 0.06);
+}
+
+.delete-confirm form a:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-text-muted);
+}
+
+.delete-confirm form button:active,
+.delete-confirm form a:active {
+    transform: scale(0.96);
+}
+
+/* ふわっと現れるアニメーション */
+@keyframes delete-confirm-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* スマホ向け（左画像・右文章のまま、ボタンは縦積み） */
+@media (max-width: 600px) {
+    .delete-confirm {
+        grid-template-columns: 38% 1fr;
+    }
+
+    .delete-confirm h1 {
+        padding: 14px 14px 6px;
+        font-size: 1.05rem;
+    }
+
+    .delete-confirm p {
+        padding: 0 14px 10px;
+        font-size: 0.85rem;
+    }
+
+    .delete-confirm form {
+        flex-direction: column;
+        gap: 8px;
+        padding: 6px 14px 14px;
+    }
+
+    .delete-confirm form button,
+    .delete-confirm form a {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+    }
+}

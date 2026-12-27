@@ -12,6 +12,13 @@
 .post-card {
     position: relative;
     overflow: hidden;
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "image header"
+        "image caption";
+    align-items: stretch;
     background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -37,13 +44,14 @@
     box-shadow: var(--shadow-card-hover);
 }
 
-/* --- カード上部（ユーザー名・日時） --- */
+/* --- カード右上部（ユーザー名・日時） --- */
 .post-header {
+    grid-area: header;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 10px;
-    padding: 16px 20px;
+    padding: 14px 16px 8px;
 }
 
 .post-header a.post-user {
@@ -81,11 +89,20 @@
     white-space: nowrap;
 }
 
-/* --- 投稿画像 --- */
+/* --- 投稿画像（左側） --- */
+.post-image-area {
+    grid-area: image;
+    position: relative;
+    align-self: start;
+    aspect-ratio: 1 / 1;
+    background: var(--gradient-soft);
+}
+
 .post-card img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 520px;
+    height: 100%;
     object-fit: cover;
     background: var(--gradient-soft);
     color: #c0608f;
@@ -93,12 +110,13 @@
     line-height: 1.6;
 }
 
-/* --- キャプション --- */
+/* --- キャプション（右側） --- */
 .post-caption {
+    grid-area: caption;
     margin: 0;
-    padding: 16px 20px 22px;
-    font-size: 0.95rem;
-    line-height: 1.8;
+    padding: 4px 16px 16px;
+    font-size: 1.05rem;
+    line-height: 1.7;
     color: #4a2438;
     overflow-wrap: anywhere;
 }
@@ -180,11 +198,12 @@
     }
 
     .post-header {
-        padding: 14px 16px;
+        padding: 12px 12px 6px;
     }
 
     .post-caption {
-        padding: 14px 16px 18px;
+        padding: 2px 12px 14px;
+        font-size: 1rem;
     }
 
     .post-create {

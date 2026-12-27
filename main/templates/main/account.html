@@ -11,15 +11,18 @@
     <h2>投稿</h2>
     <div class="account-post-list">
         {% for post in posts %}
-            <article class="account-post">
-                <a href="{% url 'home' %}" class="account-post-image">
-                    <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
-                </a>
-                <time datetime="{{ post.post_at|date:'c' }}" class="account-post-time">
-                    {{ post.post_at|date:"Y年n月j日 H:i" }}
-                </time>
-            </article>
-        {% empty %}
+        <article class="account-post">
+            <a href="{% url 'home' %}" class="account-post-image">
+                <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
+            </a>
+            <time datetime="{{ post.post_at|date:'c' }}" class="account-post-time">
+                {{ post.post_at|date:"Y年n月j日 H:i" }}
+            </time>
+            {% if request.user.pk == account_user.pk %}
+                <a href="{% url 'post_delete' post.pk %}" class="delete-post-link">削除</a>
+            {% endif %}
+        </article>
+    {% empty %}
             <p class="empty-posts">まだ投稿がありません</p>
         {% endfor %}
     </div>

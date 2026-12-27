@@ -93,3 +93,16 @@ def chat_room(request, user_id):
         "error": error,
     }
     return render(request, "main/chat_room.html", context)
+
+@login_required
+def post_delete(request, post_id):
+    post = get_object_or_404(Post, pk=post_id, post_by=request.user)
+
+    if request.method == "POST":
+        post.delete()
+        return redirect("account", user_id=request.user.pk)
+
+    context = {
+        "post": post,
+    }
+    return render(request, "main/post_delete_confirm.html", context)

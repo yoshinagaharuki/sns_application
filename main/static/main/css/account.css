@@ -1,7 +1,7 @@
 /* =========================================
    アカウント画面のスタイル（ギャル系デザイン）
    ・プロフィール見出し
-   ・自分の投稿画像のグリッド（横4列・丸型）＋投稿日時
+   ・自分の投稿画像のグリッド（横4列・正方形）＋投稿日時
    ========================================= */
 
 /* --- プロフィール見出し --- */
@@ -23,7 +23,7 @@
     font-weight: 800;
 }
 
-/* --- 投稿画像グリッド（横4列・丸型） --- */
+/* --- 投稿画像グリッド（横4列・正方形） --- */
 .account-post-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -67,6 +67,41 @@
     text-align: center;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
+}
+
+/* 削除ボタン */
+.delete-post-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: #ffffff;
+    color: #e11d48;
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1;
+    border: 2px solid #fecdd3;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 2px 6px rgba(27, 31, 42, 0.06);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.delete-post-link::before {
+    content: "🗑";
+    font-size: 0.85rem;
+}
+
+.delete-post-link:hover {
+    background: #e11d48;
+    color: #ffffff;
+    border-color: #e11d48;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(225, 29, 72, 0.3);
+}
+
+.delete-post-link:active {
+    transform: scale(0.96);
 }
 
 /* --- スマホ向け調整 --- */
