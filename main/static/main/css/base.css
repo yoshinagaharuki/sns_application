@@ -246,6 +246,8 @@
     font-weight: 800;
     color: var(--color-text-muted);
     font-variant-numeric: tabular-nums;
+}
+
 .post-caption::before {
     content: "✦";
     margin-right: 6px;
@@ -298,7 +300,7 @@
 /* --- 新規投稿ボタン --- */
 .post-create {
     position: fixed;
-    right: max(20px, calc((100vw - 720px) / 2 - 84px));
+    right: 72px;
     bottom: 100px;
     z-index: 55;
     display: inline-flex;
@@ -318,42 +320,8 @@
 }
 
 .post-create:hover {
-    transform: translateY(-3px) scale(1.06) rotate(8deg);
+    transform: translateY(-3px) scale(1.03);
     box-shadow: var(--shadow-card-hover);
-}
-
-.post-create::before,
-.post-create::after {
-    content: "✦";
-    position: absolute;
-    font-size: 0.95rem;
-    line-height: 1;
-    color: var(--gold);
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(0.4) rotate(0deg);
-}
-
-.post-create::before {
-    top: -12px;
-    right: -8px;
-    text-shadow: -14px 12px 0 #ff7ac0, 10px 15px 0 #c4b5fd;
-}
-
-.post-create::after {
-    bottom: -10px;
-    left: -10px;
-    font-size: 0.8rem;
-    color: #ff7ac0;
-    text-shadow: 14px -12px 0 var(--gold);
-}
-
-.post-create:hover::before {
-    animation: sparkle-twinkle 0.9s ease-in-out infinite;
-}
-
-.post-create:hover::after {
-    animation: sparkle-twinkle 0.9s ease-in-out 0.3s infinite;
 }
 
 .post-create:active {
@@ -403,7 +371,7 @@
     }
 
     .post-create {
-        right: 16px;
+        right: 40px;
         bottom: 92px;
         padding: 12px 18px;
         font-size: 0.9rem;
@@ -877,5 +845,4 @@
     );
     opacity: 0;
     animation: photo-flash 0.9s ease-out 0.1s both;
-}
 }
