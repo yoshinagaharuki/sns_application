@@ -8,6 +8,9 @@
 {% endblock %}
 
 {% block extra_js %}
+
+<script src="{% static 'main/js/relative_time.js' %}"></script>
+{% endblock %}
 <script src="{% static 'main/js/like.js' %}"></script>
 {% endblock %}
 
@@ -39,6 +42,13 @@
     </p>
 {% endif %}
 
+{% endblock  %}
+
+{% block content %}
+<div class="feed-header">
+    <p class="feed-label">FEED</p>
+    <h1>みんなの投稿</h1>
+</div>
 <div class="post-list">
     {% for post in posts %}
         <article class="post-card">
@@ -46,7 +56,7 @@
                 <a href="{% url 'account' post.post_by.pk %}" class="post-user">
                     {{ post.post_by.username }}さん
                 </a>
-                <time datetime="{{ post.post_at|date:'c' }}">
+                <time datetime="{{ post.post_at|date:'c' }}" class="relative-time">
                     {{ post.post_at|date:"Y年n月j日 H:i" }}
                 </time>
             </div>
