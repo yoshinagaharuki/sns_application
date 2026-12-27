@@ -98,6 +98,7 @@
                             placeholder="コメントを書く..."
                             required
                         ></textarea>
+                        <output class="char-counter" for="comment-text-{{ post.pk }}" data-maxlength="300">0 / 300</output>
                     </div>
                     <button type="submit" class="primary-button">コメントする</button>
                 </form>
