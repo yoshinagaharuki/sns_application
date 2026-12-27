@@ -205,5 +205,6 @@ class LoginView(auth_views.LoginView):
     authentication_form = LoginForm
     template_name = "main/login.html"
 
+@login_required
 def friends(request):
     return render(request, "main/home.html")
