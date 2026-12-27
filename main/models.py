@@ -3,7 +3,7 @@ from django.contrib.auth.models import AbstractUser
 
 
 class User(AbstractUser):
-    pass
+    icon = models.ImageField(null=True, blank=True)
 
 class Post(models.Model):
     text = models.TextField(
