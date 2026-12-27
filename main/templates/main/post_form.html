@@ -27,6 +27,7 @@
         <div class="form-field form-field--text">
             <label for="text">投稿文</label>
             <textarea id="text" name="text" maxlength="200" required>{{ text }}</textarea>
+            <output class="char-counter" id="text-counter" for="text" data-maxlength="200">0 / 200</output>
         </div>
 
         <button type="submit" class="primary-button">投稿する</button>

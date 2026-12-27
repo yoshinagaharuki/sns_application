@@ -27,7 +27,8 @@
             <button type="button" class="settings-button" id="settings-button" aria-controls="settings-menu">設定</button>
             <div class="settings-menu" id="settings-menu" role="group" aria-label="表示設定" hidden>
                 <label class="theme-setting">
-                    <span>ダークモード</span>
+                    <span>ダークモード
+                    </span>
                     <input type="checkbox" id="theme-toggle">
                 </label>
             </div>
@@ -46,6 +47,7 @@
         {% endif %}
 
         <script src="{% static 'main/js/base.js' %}"></script>
+        <script src="{% static 'main/js/char_counter.js' %}"></script>
         {% block extra_js %}{% endblock %}
     </body>
 </html>

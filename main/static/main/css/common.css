@@ -747,6 +747,38 @@ button:focus-visible {
     animation-delay: 0.3s;
 }
 
+/* --- 文字数カウンター --- */
+.char-counter {
+    align-self: flex-end;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    background: rgba(255, 46, 151, 0.08);
+    border: 1px solid rgba(255, 46, 151, 0.14);
+    border-radius: var(--radius-pill);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s ease, border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.char-counter.is-near-limit {
+    color: #a16207;
+    background: rgba(255, 201, 60, 0.16);
+    border-color: rgba(255, 201, 60, 0.45);
+}
+
+.char-counter.is-over-limit {
+    color: #e11d48;
+    background: rgba(225, 29, 72, 0.1);
+    border-color: rgba(225, 29, 72, 0.35);
+}
+
+:root.dark-mode .char-counter.is-near-limit {
+    color: var(--gold);
+}
+
 /* --- モーションを減らす設定の人向け --- */
 @media (prefers-reduced-motion: reduce) {
     html {
