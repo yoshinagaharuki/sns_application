@@ -1,5 +1,6 @@
 /* =========================================
    ホーム画面：投稿カードのスタイル
+   ギャル系デザイン
    ========================================= */
 
 .post-list {
@@ -12,14 +13,27 @@
     position: relative;
     overflow: hidden;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-border);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.post-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(14px 14px at 90% 12%, rgba(255, 201, 60, 0.5) 0 38%, transparent 62%),
+        radial-gradient(10px 10px at 8% 70%, rgba(61, 225, 255, 0.45) 0 38%, transparent 62%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    z-index: 2;
+}
+
 .post-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-card-hover);
 }
 
@@ -33,14 +47,19 @@
 }
 
 .post-header a.post-user {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--pink);
     transition: color 0.2s ease;
 }
 
+.post-header a.post-user::before {
+    content: "★ ";
+    color: var(--gold);
+}
+
 .post-header a.post-user:hover {
-    color: #6366f1;
+    color: var(--purple);
 }
 
 .post-header span.post-user {
@@ -69,7 +88,7 @@
     max-height: 520px;
     object-fit: cover;
     background: var(--gradient-soft);
-    color: #8a8f9c;
+    color: #c0608f;
     font-size: 0.88rem;
     line-height: 1.6;
 }
@@ -80,7 +99,7 @@
     padding: 16px 20px 22px;
     font-size: 0.95rem;
     line-height: 1.8;
-    color: #333845;
+    color: #4a2438;
     overflow-wrap: anywhere;
 }
 
@@ -88,16 +107,21 @@
 .empty-posts {
     padding: 64px 24px;
     text-align: center;
-    background: rgba(255, 255, 255, 0.7);
-    border: 1.5px dashed rgba(99, 102, 241, 0.35);
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px dashed rgba(255, 46, 151, 0.45);
     border-radius: var(--radius-card);
 }
 
 .empty-posts h2 {
     margin: 0 0 8px;
     font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-text);
+    font-weight: 800;
+    color: var(--pink);
+}
+
+.empty-posts h2::before {
+    content: "♡ ";
+    color: var(--gold);
 }
 
 .empty-posts p {
@@ -114,21 +138,22 @@
     z-index: 55;
     display: grid;
     place-items: center;
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     border-radius: 50%;
-    font-size: 2rem;
-    font-weight: 300;
+    font-size: 2.1rem;
+    font-weight: 400;
     line-height: 1;
     color: #ffffff;
-    background: var(--gradient-accent);
+    background: linear-gradient(135deg, #ff2e97 0%, #ff8a00 100%);
+    border: 3px solid #ffffff;
     box-shadow: var(--shadow-float);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .post-create:hover {
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
+    transform: translateY(-3px) scale(1.06) rotate(8deg);
+    box-shadow: 0 14px 38px rgba(255, 46, 151, 0.55);
 }
 
 .post-create:active {
@@ -136,7 +161,7 @@
 }
 
 .post-create:focus-visible {
-    outline: 3px solid rgba(99, 102, 241, 0.45);
+    outline: 3px solid rgba(255, 46, 151, 0.5);
     outline-offset: 3px;
 }
 
