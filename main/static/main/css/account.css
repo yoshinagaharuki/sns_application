@@ -37,12 +37,12 @@
     gap: 8px;
 }
 
-/* 丸い画像（クリックでホームへ） */
+/* 角を少し丸めた正方形の画像（クリックでホームへ） */
 .account-post-image {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
-    border-radius: 50%;
+    border-radius: 12px;
     overflow: hidden;
     border: 3px solid #ffffff;
     box-shadow: var(--shadow-card);
