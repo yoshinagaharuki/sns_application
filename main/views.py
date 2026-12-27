@@ -1,3 +1,4 @@
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.http import JsonResponse
@@ -5,6 +6,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .models import Chat, ChatRoom, Like, Post, User
+from .forms import LoginForm
+
 
 SORT_CHOICES = {
     "new": "新しい順",
@@ -197,8 +200,10 @@ def user_search(request):
             }
         )
     return JsonResponse({"users" :results})
-    # context = {
-    #     "users": users,
-    #     "keyword": keyword, 
-    # }
-    # return render(request, "main/chat_list.html", context)
+
+class LoginView(auth_views.LoginView):
+    authentication_form = LoginForm
+    template_name = "main/login.html"
+
+def friends(request):
+    return render(request, "main/home.html")
