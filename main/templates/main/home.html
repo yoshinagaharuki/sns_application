@@ -53,7 +53,7 @@
                 <a href="{% url 'account' post.post_by.pk %}" class="post-user">
                     {{ post.post_by.username }}さん
                 </a>
-                <time datetime="{{ post.post_at|date:'c' }}" class="relative-time">
+                <time datetime="{{ post.post_at|date:'c' }}">
                     {{ post.post_at|date:"Y年n月j日 H:i" }}
                 </time>
             </div>
