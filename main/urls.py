@@ -9,4 +9,6 @@ urlpatterns = [
     path('chatroom/<int:user_id>', views.chat_room, name='chat_room'),
     path("post/<int:post_id>/delete/", views.post_delete, name="post_delete"),
     path('post/<int:post_id>/like/', views.like, name='like'),
+    #検索用のurl(アクセスすると検索結果が返ってくる)
+    path('chat_list/search/', views.user_search, name='user_search'),
 ]
