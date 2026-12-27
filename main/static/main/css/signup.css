@@ -1,18 +1,345 @@
-.login-form__label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #334155;
-    text-align: left;
+/* =========================================
+   カラー・背景デコレーション変数（ライトモード）
+   ========================================= */
+:root {
+    --color-bg: #fff5fa;
+    --color-surface: rgba(255, 255, 255, 0.92);
+    --color-text: #2a1824;
+    --color-text-muted: #7a5c6e;
+    --color-border: rgba(255, 46, 151, 0.18);
+
+    --pink: #ff2e97;
+    --gold: #ffc93c;
+    --purple: #8b5cf6;
+
+    --decor-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M32 18 L36 30 L48 34 L36 38 L32 50 L28 38 L16 34 L28 30 Z' fill='%23ff2e97' fill-opacity='0.22'/%3E%3Cpath d='M132 98 L135 107 L144 110 L135 113 L132 122 L129 113 L120 110 L129 107 Z' fill='%23a78bfa' fill-opacity='0.24'/%3E%3Ccircle cx='96' cy='36' r='3' fill='%23ffc93c' fill-opacity='0.40'/%3E%3Ccircle cx='44' cy='138' r='2.5' fill='%23ff7ac0' fill-opacity='0.30'/%3E%3Ccircle cx='158' cy='160' r='2' fill='%23a78bfa' fill-opacity='0.30'/%3E%3C/svg%3E");
+    --decor-blob-1: rgba(255, 46, 151, 0.22);
+    --decor-blob-2: rgba(167, 139, 250, 0.22);
+    --decor-blob-3: rgba(255, 201, 60, 0.24);
+
+    --gradient-accent: linear-gradient(135deg, #ff2e97 0%, #ff6fa8 50%, #ff8a00 100%);
+    --gradient-soft: linear-gradient(135deg, #fff0f7 0%, #f5f0ff 100%);
+
+    --radius-card: 24px;
+    --radius-pill: 999px;
+
+    --shadow-card: 0 4px 16px rgba(255, 46, 151, 0.10),
+                   0 12px 32px rgba(139, 92, 246, 0.08);
+    --shadow-card-hover: 0 8px 24px rgba(255, 46, 151, 0.18),
+                         0 18px 42px rgba(139, 92, 246, 0.14);
 }
 
-.login-form__help {
-    margin-top: 2px;
+/* =========================================
+   ダークモード変数
+   ========================================= */
+:root.dark-mode {
+    color-scheme: dark;
+
+    --color-bg: #17171c;
+    --color-surface: rgba(36, 36, 43, 0.90);
+    --color-text: #f2f2f5;
+    --color-text-muted: #aaaab5;
+    --color-border: rgba(255, 255, 255, 0.10);
+
+    --pink: #ff5fae;
+    --gold: #ffc93c;
+    --purple: #a78bfa;
+
+    --decor-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M32 18 L36 30 L48 34 L36 38 L32 50 L28 38 L16 34 L28 30 Z' fill='%23ff7ac0' fill-opacity='0.30'/%3E%3Cpath d='M132 98 L135 107 L144 110 L135 113 L132 122 L129 113 L120 110 L129 107 Z' fill='%23c4b5fd' fill-opacity='0.32'/%3E%3Ccircle cx='96' cy='36' r='3' fill='%23ffe08a' fill-opacity='0.45'/%3E%3Ccircle cx='44' cy='138' r='2.5' fill='%23ff7ac0' fill-opacity='0.35'/%3E%3Ccircle cx='158' cy='160' r='2' fill='%23c4b5fd' fill-opacity='0.35'/%3E%3C/svg%3E");
+    --decor-blob-1: rgba(255, 95, 174, 0.24);
+    --decor-blob-2: rgba(167, 139, 250, 0.24);
+    --decor-blob-3: rgba(255, 224, 138, 0.18);
+
+    --gradient-accent: linear-gradient(135deg, #7c6cf6 0%, #b06cf6 50%, #ec4899 100%);
+    --gradient-soft: linear-gradient(135deg, #2c2c3a 0%, #38293a 100%);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+                   0 8px 24px rgba(0, 0, 0, 0.30);
+    --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.40),
+                         0 16px 40px rgba(139, 124, 246, 0.22);
+}
+
+/* =========================================
+   新規登録ページ背景・レイアウト
+   ========================================= */
+.signup-page {
+    position: relative;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background-color: var(--color-bg);
+    background-image:
+        var(--decor-pattern),
+        radial-gradient(circle at 15% 20%, var(--decor-blob-1) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, var(--decor-blob-2) 0%, transparent 42%),
+        radial-gradient(circle at 80% 85%, var(--decor-blob-3) 0%, transparent 42%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+    color: var(--color-text);
+}
+
+.signup-page::before,
+.signup-page::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.signup-page::before {
+    width: 340px;
+    height: 340px;
+    top: -90px;
+    left: -70px;
+    background: var(--decor-blob-2);
+}
+
+.signup-page::after {
+    width: 300px;
+    height: 300px;
+    right: -70px;
+    bottom: -70px;
+    background: var(--decor-blob-1);
+}
+
+.signup-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: start;
+}
+
+/* 左側：見出し */
+.signup-hero {
+    padding-top: 12px;
+}
+
+.signup-hero__badge {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--pink);
+    background: rgba(255, 46, 151, 0.12);
+    border: 1px solid rgba(255, 46, 151, 0.25);
+    border-radius: var(--radius-pill);
+}
+
+.signup-hero__title {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.signup-hero__title::before {
+    content: "✦ ";
+    color: var(--gold);
+}
+
+.signup-hero__subtitle,
+.signup-hero__features {
+    color: var(--color-text-muted);
+}
+
+.signup-hero__subtitle {
+    margin: 0 0 20px;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.signup-hero__features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+}
+
+.signup-hero__features li::before {
+    content: "★ ";
+    color: var(--gold);
+}
+
+/* 右側：登録カード */
+.signup-sidebar {
+    display: grid;
+    gap: 14px;
+}
+
+.signup-card,
+.signup-login-card {
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.signup-card:hover {
+    border-color: rgba(255, 95, 174, 0.35);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.signup-card {
+    padding: 32px 28px 26px;
+}
+
+.signup-card__logo {
+    margin: 0 0 22px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--pink);
+}
+
+.signup-form {
+    display: grid;
+    gap: 16px;
+}
+
+.signup-form__error,
+.signup-form__field-error {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+.signup-form__error {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 46, 151, 0.10);
+    border: 1px solid rgba(255, 46, 151, 0.35);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.signup-form__field-error {
+    font-size: 0.78rem;
+}
+
+.signup-form__field {
+    display: grid;
+    gap: 6px;
+}
+
+.signup-form__label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.signup-form__label::before {
+    content: "✦ ";
+    color: var(--pink);
+}
+
+.signup-form__field input {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.signup-form__field input:focus {
+    outline: none;
+    background: var(--color-surface);
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(255, 95, 174, 0.18);
+}
+
+.signup-form__help {
     font-size: 0.75rem;
-    line-height: 1.5;
-    color: #64748b;
+    line-height: 1.55;
+    color: var(--color-text-muted);
 }
 
-.login-form__help ul {
+.signup-form__help ul {
     margin: 4px 0 0;
     padding-left: 18px;
+}
+
+.signup-form__submit {
+    margin-top: 4px;
+    width: 100%;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--gradient-accent);
+    border: none;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.30);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signup-form__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.signup-login-card {
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+.signup-login-card p {
+    margin: 0;
+}
+
+.signup-login-card__link {
+    margin-left: 4px;
+    font-weight: 800;
+    color: var(--pink);
+    text-decoration: none;
+}
+
+.signup-login-card__link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+    .signup-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 420px;
+    }
+
+    .signup-hero {
+        padding-top: 0;
+        text-align: center;
+    }
+
+    .signup-hero__features {
+        justify-items: center;
+    }
+
+    .signup-card {
+        padding: 24px 20px;
+    }
 }
