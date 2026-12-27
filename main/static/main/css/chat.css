@@ -15,6 +15,15 @@
     content: "💬 ";
 }
 
+.chat-list-section h1::after {
+    content: "話したい相手を選んで、チャットを始めよう";
+    display: block;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
 .chat-user-list {
     display: grid;
     gap: 12px;
@@ -36,13 +45,18 @@
 
 /* アイコン（仮のアバター） */
 .chat-user::before {
-    content: "";
+    content: "✦";
+    display: grid;
+    place-items: center;
     flex: none;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #ffffff;
     background: var(--gradient-accent);
     border: 2px solid #ffffff;
+    border-radius: 50%;
     box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
 }
 
@@ -103,6 +117,7 @@
 }
 
 .chat-room-header a {
+    position: relative;
     flex: none;
     display: inline-flex;
     align-items: center;
@@ -113,7 +128,7 @@
     font-size: 0.88rem;
     font-weight: 700;
     border-radius: var(--radius-pill);
-    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+    box-shadow: 0 6px 16px rgba(27, 31, 42, 0.16);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -121,9 +136,27 @@
     content: "←";
 }
 
+.chat-room-header a::after {
+    content: "✦";
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: -12px 10px 0 #ff7ac0, 6px 15px 0 #c4b5fd;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4) rotate(0deg);
+}
+
 .chat-room-header a:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.4);
+    box-shadow: 0 6px 14px rgba(27, 31, 42, 0.2);
+}
+
+.chat-room-header a:hover::after {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
 }
 
 .chat-room-header a:active {
@@ -206,10 +239,15 @@
 }
 
 .empty-chats {
+    width: 100%;
     margin: auto;
-    padding: 32px 20px;
+    padding: 40px 20px;
     text-align: center;
+    font-size: 0.92rem;
     color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px dashed rgba(236, 72, 153, 0.4);
+    border-radius: var(--radius-card);
 }
 
 /* --- 送信フォーム --- */
@@ -236,6 +274,12 @@
     color: var(--color-text-muted);
 }
 
+.chat-form label::after {
+    content: " ・ 500文字まで";
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
 .chat-form textarea {
     width: 100%;
     min-height: 88px;
@@ -253,7 +297,7 @@
 .chat-form textarea:focus {
     outline: none;
     border-color: #ec4899;
-    background: #ffffff;
+    background: var(--color-surface);
     box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
 }
 
@@ -274,7 +318,7 @@
 
 .chat-form .primary-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45);
+    box-shadow: 0 10px 24px rgba(27, 31, 42, 0.22);
 }
 
 .chat-form .primary-button:active {
@@ -302,4 +346,234 @@
     .chat-message {
         max-width: 86%;
     }
+}
+
+/* --- ダークモード調整（チャット） --- */
+:root.dark-mode .empty-users,
+:root.dark-mode .empty-chats {
+    background: rgba(36, 36, 43, 0.7);
+}
+
+:root.dark-mode .chat-room-header {
+    background: rgba(36, 36, 43, 0.86);
+}
+
+:root.dark-mode .chat-messages {
+    background: rgba(23, 23, 28, 0.55);
+}
+
+:root.dark-mode .chat-user::before {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+:root.dark-mode .chat-sender {
+    color: #ff7ab8;
+}
+
+/* =========================================
+   メッセージ送信時の演出
+   ========================================= */
+
+/* ふつうのメッセージはふわっと浮き上がるように表示 */
+@keyframes chat-message-fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 最新のメッセージ（相手）：左から弾んで、波が広がる */
+@keyframes their-message-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) translateX(-30px) scale(0.78);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(-3px) translateX(4px) scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) translateX(0) scale(1);
+    }
+}
+
+@keyframes their-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5),
+                    0 0 18px rgba(99, 102, 241, 0.35),
+                    0 2px 8px rgba(27, 31, 42, 0.05);
+    }
+    100% {
+        box-shadow: 0 0 0 16px rgba(99, 102, 241, 0),
+                    0 0 18px rgba(99, 102, 241, 0),
+                    0 2px 8px rgba(27, 31, 42, 0.05);
+    }
+}
+
+/* 最新のメッセージ（自分）：右から大きく弾んで、少し左右に揺れる */
+@keyframes my-message-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) translateX(48px) scale(0.55) rotate(5deg);
+    }
+    55% {
+        opacity: 1;
+        transform: translateY(-5px) translateX(-8px) scale(1.1) rotate(-3deg);
+    }
+    80% {
+        transform: translateY(2px) translateX(3px) scale(0.97) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) translateX(0) scale(1) rotate(0deg);
+    }
+}
+
+/* 送信したメッセージのまわりにピンクと紫の二重の波が広がる */
+@keyframes sent-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 46, 151, 0.65),
+                    0 0 0 0 rgba(139, 92, 246, 0.5),
+                    0 0 24px rgba(236, 72, 153, 0.55);
+    }
+    100% {
+        box-shadow: 0 0 0 30px rgba(255, 46, 151, 0),
+                    0 0 0 44px rgba(139, 92, 246, 0),
+                    0 0 24px rgba(236, 72, 153, 0);
+    }
+}
+
+/* 送信したメッセージが一瞬パッと明るくなる */
+@keyframes sent-flash {
+    0% {
+        filter: brightness(1.35) saturate(1.35);
+    }
+    100% {
+        filter: brightness(1) saturate(1);
+    }
+}
+
+.chat-message {
+    animation: chat-message-fade 0.4s ease-out both;
+}
+
+.chat-message:last-child {
+    animation: their-message-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+               their-ring 0.8s ease-out 0.1s both;
+}
+
+.chat-message.my-message:last-child {
+    animation: my-message-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+               sent-ring 1s ease-out 0.12s both,
+               sent-flash 0.6s ease-out both;
+}
+
+/* =========================================
+   送信ボタン＋入力欄の演出
+   （メッセージの演出に似せて、少しだけ違う動き）
+   ========================================= */
+
+/* ボタン：押すと縮んで、ピンクの輪が広がる */
+@keyframes send-button-press {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    35% {
+        transform: scale(0.9) rotate(-2deg);
+        box-shadow: 0 0 0 10px rgba(255, 46, 151, 0.25),
+                    0 0 28px rgba(236, 72, 153, 0.7);
+    }
+    70% {
+        transform: scale(1.05) rotate(1.5deg);
+    }
+    100% {
+        transform: scale(0.96) rotate(0deg);
+        box-shadow: 0 0 0 6px rgba(255, 46, 151, 0.2),
+                    0 8px 20px rgba(236, 72, 153, 0.35);
+    }
+}
+
+/* ボタンの表面を白い光がさっと横切る */
+@keyframes button-shine {
+    0% {
+        left: -70%;
+    }
+    100% {
+        left: 130%;
+    }
+}
+
+/* 入力欄：送信ボタンを押すと少しふくらんで、紫の輪が広がる */
+@keyframes textarea-send-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.55),
+                    0 0 0 0 rgba(255, 46, 151, 0.35);
+    }
+    40% {
+        transform: scale(1.012);
+        border-color: #a855f7;
+        box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.22),
+                    0 0 28px rgba(168, 85, 247, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 4px rgba(255, 46, 151, 0.15),
+                    0 0 0 0 rgba(139, 92, 246, 0);
+    }
+}
+
+/* 入力中は枠の光がゆっくり脈打つ */
+@keyframes textarea-glow {
+    from {
+        box-shadow: 0 0 0 4px rgba(255, 46, 151, 0.15),
+                    0 0 10px rgba(236, 72, 153, 0.2);
+    }
+    to {
+        box-shadow: 0 0 0 5px rgba(255, 46, 151, 0.24),
+                    0 0 20px rgba(236, 72, 153, 0.4);
+    }
+}
+
+/* --- 送信ボタン --- */
+.chat-form .primary-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-form .primary-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.chat-form .primary-button:hover::before {
+    animation: button-shine 0.65s ease;
+}
+
+.chat-form .primary-button:active {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 8px rgba(255, 46, 151, 0.22),
+                0 0 28px rgba(236, 72, 153, 0.65);
+    animation: send-button-press 0.4s ease-out;
+}
+
+/* --- 入力欄 --- */
+.chat-form textarea:focus {
+    animation: textarea-glow 1.2s ease-in-out infinite alternate;
+}
+
+.chat-form:has(.primary-button:active) textarea {
+    animation: textarea-send-pulse 0.45s ease-out;
 }
