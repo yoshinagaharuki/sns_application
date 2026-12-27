@@ -1,0 +1,137 @@
+/* ベース設定 */
+.login-page {
+    min-height: calc(100vh - 60px); /* ヘッダーがある場合は適宜調整 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background-color: #fafafa;
+    box-sizing: border-box;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr; /* 左をやや広く、右をフォーム幅に */
+    gap: 56px;
+    align-items: center;
+}
+
+/* 左側：大きな見出し */
+.login-hero__title {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111827;
+}
+
+.login-hero__subtitle {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #4b5563;
+}
+
+/* 右側：ログインカード */
+.login-card {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 12px;
+    padding: 36px 32px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.login-card__heading {
+    margin: 0 0 24px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-align: center;
+    color: #111827;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-form__error {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.login-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login-form__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Djangoのフォーム入力欄を整形 */
+.login-form__field input[type="text"],
+.login-form__field input[type="password"],
+.login-form__field input[type="email"] {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 0.95rem;
+    color: #111827;
+    background-color: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.login-form__field input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #2563eb;
+}
+
+.login-form__submit {
+    margin-top: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #0095f6;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-form__submit:hover {
+    background-color: #1877f2;
+}
+
+/* スマホ・タブレット向け（768px以下は縦並び） */
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 420px;
+    }
+
+    .login-hero {
+        text-align: center;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+    }
+}
