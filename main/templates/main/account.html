@@ -8,6 +8,7 @@
     <div class="account-info">
         <h1>{{ account_user.username }}さん</h1>
         <p class="account-post-count">投稿 {{ posts|length }}件</p>
+    </div>
 </section>
 
 <section class="account-posts">
@@ -15,7 +16,7 @@
     <div class="account-post-list">
         {% for post in posts %}
         <article class="account-post">
-            <a href="{% url 'home' %}" class="account-post-image">
+            <a href="{% url 'home' %}#post-{{ post.pk }}" class="account-post-image">
                 <img src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
             </a>
             <time datetime="{{ post.post_at|date:'c' }}" class="account-post-time">

@@ -54,6 +54,7 @@
         "image caption"
         "image like";
     align-items: stretch;
+    scroll-margin-top: 88px;
     background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -64,6 +65,22 @@
 .post-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-card-hover);
+}
+
+/* ジャンプ先の投稿をハイライト */
+.post-card:target {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(255, 46, 151, 0.22), var(--shadow-card-hover);
+    animation: target-pulse 1.6s ease-out;
+}
+
+@keyframes target-pulse {
+    0% {
+        transform: scale(1.015);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 /* --- カード右上部（ユーザー名・日時） --- */
@@ -127,6 +144,36 @@
     border-radius: var(--radius-pill);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+/* 日時のツールチップ（ホバーで上にスライド表示） */
+.relative-time {
+    position: relative;
+}
+
+.relative-time::after {
+    content: attr(data-full);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(27, 31, 42, 0.92);
+    border-radius: 8px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(27, 31, 42, 0.25);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+}
+
+.relative-time:hover::after {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* --- 投稿画像（左側） --- */
