@@ -9,6 +9,21 @@
     --color-text-muted: #6b7280;
     --color-border: rgba(27, 31, 42, 0.08);
 
+    --pink: #ff2e97;
+    --gold: #f5a623;
+    --purple: #8b5cf6;
+
+    /* 背景の飾り用 */
+    --decor-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M32 18 L36 30 L48 34 L36 38 L32 50 L28 38 L16 34 L28 30 Z' fill='%23ff2e97' fill-opacity='0.16'/%3E%3Cpath d='M132 98 L135 107 L144 110 L135 113 L132 122 L129 113 L120 110 L129 107 Z' fill='%239b7cf6' fill-opacity='0.18'/%3E%3Ccircle cx='96' cy='36' r='3' fill='%23ffc93c' fill-opacity='0.36'/%3E%3Ccircle cx='44' cy='138' r='2.5' fill='%23ff2e97' fill-opacity='0.26'/%3E%3Ccircle cx='158' cy='160' r='2' fill='%239b7cf6' fill-opacity='0.28'/%3E%3C/svg%3E");
+    --decor-blob-1: rgba(255, 46, 151, 0.20);
+    --decor-blob-2: rgba(155, 124, 246, 0.18);
+    --decor-blob-3: rgba(255, 201, 60, 0.16);
+
+    /* 背景の飾り：太陽と月 */
+    --sun-decoration: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='sun' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fff3b0'/%3E%3Cstop offset='60%25' stop-color='%23ffd166'/%3E%3Cstop offset='100%25' stop-color='%23ffb347'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg stroke='%23ffc93c' stroke-width='7' stroke-linecap='round' opacity='0.8'%3E%3Cline x1='100' y1='16' x2='100' y2='34'/%3E%3Cline x1='100' y1='166' x2='100' y2='184'/%3E%3Cline x1='16' y1='100' x2='34' y2='100'/%3E%3Cline x1='166' y1='100' x2='184' y2='100'/%3E%3Cline x1='41' y1='41' x2='54' y2='54'/%3E%3Cline x1='146' y1='146' x2='159' y2='159'/%3E%3Cline x1='159' y1='41' x2='146' y2='54'/%3E%3Cline x1='54' y1='146' x2='41' y2='159'/%3E%3C/g%3E%3Ccircle cx='100' cy='100' r='48' fill='url(%23sun)'/%3E%3C/svg%3E");
+    --moon-decoration: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3Cmask id='moonMask'%3E%3Crect width='200' height='200' fill='white'/%3E%3Ccircle cx='128' cy='82' r='56' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='62' fill='%23f4ecc8' mask='url(%23moonMask)'/%3E%3Ccircle cx='150' cy='52' r='4' fill='%23ffe08a' fill-opacity='0.85'/%3E%3Ccircle cx='170' cy='92' r='2.5' fill='%23c4b5fd' fill-opacity='0.85'/%3E%3Ccircle cx='142' cy='134' r='2' fill='%23ff7ac0' fill-opacity='0.75'/%3E%3C/svg%3E");
+    --sky-decoration: var(--sun-decoration);
+
     --gradient-accent: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
     --gradient-soft: linear-gradient(135deg, #eef0ff 0%, #fdf2f8 100%);
 
@@ -36,6 +51,8 @@ html {
 }
 
 body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     min-height: 100vh;
     font-family: var(--font-sans);
@@ -44,10 +61,143 @@ body {
     background-color: var(--color-bg);
     background-image:
         radial-gradient(600px circle at 10% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
-        radial-gradient(600px circle at 95% 5%, rgba(236, 72, 153, 0.10), transparent 55%);
+        radial-gradient(600px circle at 95% 5%, rgba(236, 72, 153, 0.10), transparent 55%),
+        radial-gradient(500px circle at 80% 95%, rgba(255, 201, 60, 0.10), transparent 60%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 背景の飾り：太陽（ライト）／月（ダーク）---
+   ふだんは静か。マウスを乗せるとちょっと動いて、
+   秘密のメッセージとスパークルが出ます。 */
+.sky-decoration {
+    position: fixed;
+    top: 86px;
+    right: 14px;
+    z-index: -1;
+    width: 190px;
+    height: 190px;
+    background-image: var(--sky-decoration);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.92;
+    filter: drop-shadow(0 0 24px rgba(255, 201, 60, 0.45));
+    transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* マウス操作の端末だけホバーできるようにする */
+@media (hover: hover) and (pointer: fine) {
+    .sky-decoration {
+        z-index: 1;
+        pointer-events: auto;
+        cursor: help;
+    }
+}
+
+.sky-decoration:hover {
+    transform: scale(1.08) rotate(6deg);
+}
+
+/* 太陽・月の秘密のメッセージ */
+.sky-decoration::before {
+    content: "☀ 今日もいい天気！素敵な投稿をシェアしよう ☀";
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 80;
+    width: max-content;
+    max-width: min(240px, calc(100vw - 24px));
+    padding: 9px 14px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 201, 60, 0.45);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card-hover);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.sky-decoration:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+/* 太陽・月のまわりに星がきらめく */
+.sky-decoration::after {
+    content: "✦";
+    position: absolute;
+    top: -6px;
+    right: 4px;
+    z-index: 80;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: -30px 8px 0 #ff7ac0, -60px 0 0 #c4b5fd;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4) rotate(0deg);
+}
+
+.sky-decoration:hover::after {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
+}
+
+/* --- 背景の飾り：星・スパークルの模様 --- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--decor-pattern);
+    background-size: 180px 180px;
+    animation: decor-drift 13.3s linear infinite;
+}
+
+/* --- 背景の飾り：ゆっくり動く淡いカラーの光 --- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(closest-side circle at 15% 25%, var(--decor-blob-1), transparent 70%),
+        radial-gradient(closest-side circle at 85% 15%, var(--decor-blob-2), transparent 70%),
+        radial-gradient(closest-side circle at 70% 85%, var(--decor-blob-3), transparent 70%);
+    animation: bg-float 8s ease-in-out infinite alternate;
+}
+
+/* 星空のような模様がゆっくり流れる */
+@keyframes decor-drift {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 180px 180px;
+    }
+}
+
+/* 光の玉がゆっくり動いて、ふわっと広がる */
+@keyframes bg-float {
+    from {
+        transform: translate3d(-2%, 1%, 0) scale(1) rotate(0deg);
+    }
+    to {
+        transform: translate3d(2%, -3%, 0) scale(1.1) rotate(4deg);
+    }
 }
 
 a {
@@ -58,6 +208,41 @@ a {
 img {
     max-width: 100%;
     display: block;
+}
+
+::selection {
+    color: var(--color-text);
+    background: rgba(255, 46, 151, 0.25);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(255, 46, 151, 0.4);
+    outline-offset: 2px;
+}
+
+/* --- スクロールバー --- */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 46, 151, 0.45) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 46, 151, 0.4);
+    border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 46, 151, 0.6);
 }
 
 /* --- ヘッダー --- */
@@ -75,6 +260,32 @@ img {
 }
 
 .site-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: opacity 0.2s ease;
+}
+
+.site-logo-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff2e97 0%, #ff8a00 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(255, 46, 151, 0.35);
+}
+
+.site-logo-mark {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-logo-text {
     font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: 0.02em;
@@ -85,8 +296,187 @@ img {
     transition: opacity 0.2s ease;
 }
 
-.site-logo:hover {
-    opacity: 0.75;
+.site-logo:hover .site-logo-text {
+    opacity: 0.78;
+}
+
+.site-logo:hover .site-logo-mark {
+    transform: rotate(14deg) scale(1.08);
+    box-shadow: 0 6px 18px rgba(255, 46, 151, 0.5);
+}
+
+/* ロゴの周りにも星がきらめく */
+.site-logo::before {
+    content: "✦";
+    position: absolute;
+    top: -10px;
+    right: -8px;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: -34px 10px 0 #ff7ac0, -66px 8px 0 #c4b5fd;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4) rotate(0deg);
+}
+
+.site-logo:hover::before {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
+}
+
+/* --- イースターエッグ：ロゴに少しの間カーソルを置くと秘密のメッセージ --- */
+.site-logo::after {
+    content: "✦ ようこそ！今日もキラキラ投稿をシェアしよう ✦";
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 80;
+    width: max-content;
+    max-width: min(270px, calc(100vw - 32px));
+    padding: 9px 14px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 46, 151, 0.3);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card-hover);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.site-logo:hover::after,
+.site-logo:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0.45s;
+}
+
+/* --- 設定ボタン・設定メニュー --- */
+.settings-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease,
+                border-color 0.2s ease, transform 0.15s ease;
+}
+
+.settings-button::before {
+    content: "⚙";
+    font-size: 1.05em;
+    line-height: 1;
+}
+
+.settings-button:hover {
+    color: var(--pink);
+    background: var(--gradient-soft);
+    border-color: rgba(236, 72, 153, 0.45);
+}
+
+.settings-button:active {
+    transform: scale(0.96);
+}
+
+.settings-button:focus-visible {
+    outline: 3px solid rgba(236, 72, 153, 0.4);
+    outline-offset: 2px;
+}
+
+.settings-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 20px;
+    z-index: 70;
+    min-width: 210px;
+    padding: 14px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card-hover);
+}
+
+.settings-menu[hidden] {
+    display: none;
+}
+
+.settings-menu::before {
+    content: "DISPLAY";
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-text-muted);
+}
+
+.theme-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* ダークモードのスイッチ */
+.theme-setting input[type="checkbox"] {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(27, 31, 42, 0.18);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-setting input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(27, 31, 42, 0.3);
+    transition: transform 0.25s ease;
+}
+
+.theme-setting input[type="checkbox"]:checked {
+    background: var(--gradient-accent);
+}
+
+.theme-setting input[type="checkbox"]:checked::after {
+    transform: translateX(20px);
+}
+
+.theme-setting input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgba(255, 46, 151, 0.4);
+    outline-offset: 2px;
 }
 
 /* --- メインコンテンツ --- */
@@ -123,22 +513,204 @@ img {
 
 .footer-nav a {
     flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 10px 12px;
     text-align: center;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--color-text-muted);
     border-radius: var(--radius-pill);
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease,
+                transform 0.15s ease;
+}
+
+.footer-nav a::before {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.footer-nav a:nth-child(1)::before {
+    content: "🏠";
+}
+
+.footer-nav a:nth-child(2)::before {
+    content: "👤";
+}
+
+.footer-nav a:nth-child(3)::before {
+    content: "💬";
 }
 
 .footer-nav a:hover {
     color: var(--color-text);
     background: rgba(99, 102, 241, 0.10);
+    transform: translateY(-1px);
 }
 
 .footer-nav a:active {
     transform: scale(0.97);
+}
+
+/* --- ダークモード調整（共通） --- */
+:root.dark-mode .site-header {
+    background: rgba(23, 23, 28, 0.78);
+}
+
+/* ダークモードでは秘密のメッセージも夜バージョンに */
+:root.dark-mode .site-logo::after {
+    content: "✦ こんばんは。夜の投稿もいい雰囲気だね ✦";
+}
+
+:root.dark-mode .sky-decoration {
+    filter: drop-shadow(0 0 22px rgba(196, 181, 253, 0.4));
+}
+
+/* ダークモードでは月の秘密のメッセージに */
+:root.dark-mode .sky-decoration::before {
+    content: "☾ こんばんは。月あかりの下で投稿を眺めるのもいいね ✦";
+    border-color: rgba(196, 181, 253, 0.45);
+}
+
+:root.dark-mode .site-footer {
+    background: rgba(23, 23, 28, 0.86);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+:root.dark-mode .footer-nav a:hover {
+    color: var(--color-text);
+    background: rgba(139, 124, 246, 0.18);
+}
+
+:root.dark-mode .theme-setting input[type="checkbox"] {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+:root.dark-mode .theme-setting input[type="checkbox"]:checked {
+    background: var(--gradient-accent);
+}
+
+/* --- スマホ向け調整 --- */
+@media (max-width: 600px) {
+    .site-header {
+        padding: 12px 14px;
+    }
+
+    .settings-menu {
+        right: 12px;
+    }
+
+    .site-logo-mark {
+        width: 26px;
+        height: 26px;
+        font-size: 0.75rem;
+        border-radius: 10px;
+    }
+
+    .settings-button {
+        min-height: 40px;
+        padding: 10px 18px;
+        font-size: 0.88rem;
+    }
+
+    .sky-decoration {
+        top: 70px;
+        right: 4px;
+        width: 130px;
+        height: 130px;
+    }
+
+    .footer-nav a {
+        gap: 4px;
+        padding: 10px 8px;
+        font-size: 0.8rem;
+    }
+}
+
+/* --- ホバー時のスパークル演出 --- */
+@keyframes sparkle-twinkle {
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.4) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1) rotate(25deg);
+    }
+}
+
+/* ボタンの外側に星がきらっと散る */
+.chat-form,
+.post-form-section form {
+    position: relative;
+}
+
+.chat-form::before,
+.chat-form::after,
+.post-form-section form::before,
+.post-form-section form::after {
+    content: "✦";
+    position: absolute;
+    z-index: 4;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4) rotate(0deg);
+}
+
+/* チャット送信ボタンのまわり */
+.chat-form::before {
+    right: -4px;
+    bottom: 34px;
+    font-size: 0.8rem;
+    color: #ffe08a;
+    text-shadow: 0 -18px 0 #ff7ac0, 4px -36px 0 #c4b5fd;
+}
+
+.chat-form::after {
+    right: 12px;
+    bottom: 0;
+    font-size: 0.72rem;
+    color: #ff7ac0;
+    text-shadow: -20px 4px 0 #ffe08a, -46px 0 0 #c4b5fd;
+}
+
+.chat-form:has(.primary-button:hover)::before,
+.chat-form:has(.primary-button:hover)::after {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
+}
+
+.chat-form:has(.primary-button:hover)::after {
+    animation-delay: 0.3s;
+}
+
+/* 投稿ボタンのまわり */
+.post-form-section form::before {
+    bottom: -14px;
+    left: 14px;
+    font-size: 0.82rem;
+    color: var(--gold);
+    text-shadow: 26px 8px 0 #ff7ac0, 56px 2px 0 #c4b5fd;
+}
+
+.post-form-section form::after {
+    bottom: -14px;
+    right: 14px;
+    font-size: 0.82rem;
+    color: #ff7ac0;
+    text-shadow: -26px 8px 0 var(--gold), -56px 2px 0 #c4b5fd;
+}
+
+.post-form-section:has(.primary-button:hover) form::before,
+.post-form-section:has(.primary-button:hover) form::after {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
+}
+
+.post-form-section:has(.primary-button:hover) form::after {
+    animation-delay: 0.3s;
 }
 
 /* --- モーションを減らす設定の人向け --- */

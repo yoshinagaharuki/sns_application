@@ -4,7 +4,7 @@
 <html lang="ja">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" conret="width=device-wibth, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %} sns_application {% endblock title %}</title> 
         <link rel="stylesheet" href="{% static 'main/css/common.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
@@ -13,8 +13,19 @@
         {% block extra_style %}{% endblock %}
     </head>
     <body>
+        <div class="sky-decoration" aria-hidden="true"></div>
         <header class="site-header">
-            <a href="{% url 'home' %}" class="site-logo">sns_application</a>
+            <a href="{% url 'home' %}" class="site-logo">
+                <span class="site-logo-mark" aria-hidden="true">✦</span>
+                <span class="site-logo-text">sns_application</span>
+            </a>
+            <button type="button" class="settings-button" id="settings-button">設定</button>
+            <div class="settings-menu" id="settings-menu" hidden>
+                <label class="theme-setting">
+                    <span>ダークモード</span>
+                    <input type="checkbox" id="theme-toggle">
+                </label>
+            </div>
         </header>
         <main class="site-main">
             {% block content %}{% endblock %}
@@ -26,5 +37,7 @@
                 <a href="{% url 'chat_list' %}">チャット</a>
             </nav>
         </footer>
+        <script src="{% static 'main/js/base.js' %}"></script>
+        {% block extra_js %}{% endblock %}
     </body>
 </html>

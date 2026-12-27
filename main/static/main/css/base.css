@@ -1,7 +1,75 @@
+:root.dark-mode {
+    color-scheme: dark;
+
+    --color-bg: #17171c;
+    --color-surface: #24242b;
+    --color-text: #f2f2f5;
+    --color-text-muted: #aaaab5;
+    --color-border: rgba(255, 255, 255, 0.10);
+
+    --pink: #ff5fae;
+    --gold: #ffc93c;
+    --purple: #a78bfa;
+
+    /* 背景の飾り用（ダークモードは明るい色に変更） */
+    --decor-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M32 18 L36 30 L48 34 L36 38 L32 50 L28 38 L16 34 L28 30 Z' fill='%23ff7ac0' fill-opacity='0.30'/%3E%3Cpath d='M132 98 L135 107 L144 110 L135 113 L132 122 L129 113 L120 110 L129 107 Z' fill='%23c4b5fd' fill-opacity='0.32'/%3E%3Ccircle cx='96' cy='36' r='3' fill='%23ffe08a' fill-opacity='0.45'/%3E%3Ccircle cx='44' cy='138' r='2.5' fill='%23ff7ac0' fill-opacity='0.35'/%3E%3Ccircle cx='158' cy='160' r='2' fill='%23c4b5fd' fill-opacity='0.35'/%3E%3C/svg%3E");
+    --decor-blob-1: rgba(255, 95, 174, 0.24);
+    --decor-blob-2: rgba(167, 139, 250, 0.24);
+    --decor-blob-3: rgba(255, 224, 138, 0.18);
+
+    /* 太陽を月に切り替え */
+    --sky-decoration: var(--moon-decoration);
+
+    --gradient-accent: linear-gradient(135deg, #7c6cf6 0%, #b06cf6 50%, #ec4899 100%);
+    --gradient-soft: linear-gradient(135deg, #2c2c3a 0%, #38293a 100%);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+                   0 8px 24px rgba(0, 0, 0, 0.30);
+    --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.40),
+                         0 16px 40px rgba(139, 124, 246, 0.22);
+    --shadow-float: 0 10px 30px rgba(236, 72, 153, 0.30);
+}
+
+
 /* =========================================
    ホーム画面：投稿カードのスタイル
    ギャル系デザイン
    ========================================= */
+
+/* --- ホームの見出し --- */
+.feed-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 0 4px;
+}
+
+.feed-label {
+    margin: 0;
+    padding: 3px 9px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    color: #d1176e;
+    background: rgba(255, 46, 151, 0.1);
+    border: 1px solid rgba(255, 46, 151, 0.25);
+    border-radius: var(--radius-pill);
+}
+
+.feed-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--color-text);
+}
+
+.feed-header h1::before {
+    content: "✦ ";
+    color: var(--gold);
+}
 
 .post-list {
     display: grid;
@@ -11,7 +79,14 @@
 /* --- 投稿カード --- */
 .post-card {
     position: relative;
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+    grid-template-areas:
+        "image header"
+        "image caption";
+    align-items: start;
+    min-height: 260px;
+    overflow: visible;
     background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -39,23 +114,39 @@
 
 /* --- カード上部（ユーザー名・日時） --- */
 .post-header {
+    grid-area: header;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 10px;
-    padding: 16px 20px;
+    padding: 18px 22px 10px 6px;
 }
 
 .post-header a.post-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 1rem;
     font-weight: 800;
     color: var(--pink);
     transition: color 0.2s ease;
 }
 
+/* ユーザー名の前に丸いアバター風の飾り */
 .post-header a.post-user::before {
-    content: "★ ";
-    color: var(--gold);
+    content: "★";
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff2e97 0%, #ff8a00 100%);
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(255, 46, 151, 0.3);
 }
 
 .post-header a.post-user:hover {
@@ -75,41 +166,121 @@
 
 .post-header time {
     margin-left: auto;
-    font-size: 0.78rem;
+    padding: 3px 9px;
+    font-size: 0.74rem;
     color: var(--color-text-muted);
+    background: rgba(255, 46, 151, 0.08);
+    border: 1px solid rgba(255, 46, 151, 0.12);
+    border-radius: var(--radius-pill);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-/* --- 投稿画像 --- */
-.post-card img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 520px;
-    object-fit: cover;
+/* --- 投稿画像（左側） --- */
+.post-image-area {
+    grid-area: image;
+    align-self: stretch;
+    position: relative;
+    min-height: 232px;
+    margin: 14px;
+    overflow: hidden;
     background: var(--gradient-soft);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(27, 31, 42, 0.08);
+}
+
+.post-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     color: #c0608f;
     font-size: 0.88rem;
     line-height: 1.6;
+    transition: transform 0.4s ease;
 }
 
-/* --- キャプション --- */
+.post-card:hover .post-image {
+    transform: scale(1.04);
+}
+
+/* ホームの投稿にカーソルを置くと、カードの外側で星がきらめく */
+.post-header::before,
+.post-header::after {
+    content: "✦";
+    position: absolute;
+    z-index: 4;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4) rotate(0deg);
+}
+
+.post-header::before {
+    top: -12px;
+    right: 22px;
+    font-size: 0.95rem;
+    color: var(--gold);
+    text-shadow: -40px 8px 0 #ff7ac0, -90px 4px 0 #c4b5fd;
+}
+
+.post-header::after {
+    bottom: -12px;
+    left: 22px;
+    font-size: 0.8rem;
+    color: #ff7ac0;
+    text-shadow: 30px 8px 0 var(--gold), 74px -2px 0 #c4b5fd;
+}
+
+.post-card:hover .post-header::before {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
+}
+
+.post-card:hover .post-header::after {
+    animation: sparkle-twinkle 0.9s ease-in-out 0.3s infinite;
+}
+
+/* --- キャプション（右側） --- */
 .post-caption {
+    grid-area: caption;
     margin: 0;
-    padding: 16px 20px 22px;
+    padding: 0 22px 20px 6px;
     font-size: 0.95rem;
     line-height: 1.8;
     color: #4a2438;
     overflow-wrap: anywhere;
 }
 
+.post-caption::before {
+    content: "✦";
+    margin-right: 6px;
+    font-size: 0.8em;
+    vertical-align: 2px;
+    color: var(--pink);
+}
+
 /* --- 投稿がないとき --- */
 .empty-posts {
-    padding: 64px 24px;
+    padding: 56px 24px;
     text-align: center;
     background: rgba(255, 255, 255, 0.75);
     border: 2px dashed rgba(255, 46, 151, 0.45);
     border-radius: var(--radius-card);
+}
+
+.post-list .empty-posts::before {
+    content: "📷";
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    font-size: 1.8rem;
+    line-height: 1;
+    background: var(--gradient-soft);
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(255, 46, 151, 0.18);
 }
 
 .empty-posts h2 {
@@ -120,7 +291,7 @@
 }
 
 .empty-posts h2::before {
-    content: "♡ ";
+    content: "✦ ";
     color: var(--gold);
 }
 
@@ -153,7 +324,41 @@
 
 .post-create:hover {
     transform: translateY(-3px) scale(1.06) rotate(8deg);
-    box-shadow: 0 14px 38px rgba(255, 46, 151, 0.55);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.post-create::before,
+.post-create::after {
+    content: "✦";
+    position: absolute;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4) rotate(0deg);
+}
+
+.post-create::before {
+    top: -12px;
+    right: -8px;
+    text-shadow: -14px 12px 0 #ff7ac0, 10px 15px 0 #c4b5fd;
+}
+
+.post-create::after {
+    bottom: -10px;
+    left: -10px;
+    font-size: 0.8rem;
+    color: #ff7ac0;
+    text-shadow: 14px -12px 0 var(--gold);
+}
+
+.post-create:hover::before {
+    animation: sparkle-twinkle 0.9s ease-in-out infinite;
+}
+
+.post-create:hover::after {
+    animation: sparkle-twinkle 0.9s ease-in-out 0.3s infinite;
 }
 
 .post-create:active {
@@ -171,20 +376,55 @@
         padding: 20px 14px 140px;
     }
 
+    .feed-header {
+        margin-bottom: 16px;
+    }
+
+    .feed-header h1 {
+        font-size: 1.25rem;
+    }
+
     .post-list {
         gap: 20px;
     }
 
     .post-card {
+        grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+        min-height: 180px;
         border-radius: 20px;
     }
 
     .post-header {
-        padding: 14px 16px;
+        gap: 4px 6px;
+        padding: 12px 12px 6px 4px;
+    }
+
+    .post-header a.post-user {
+        gap: 6px;
+        font-size: 0.9rem;
+    }
+
+    .post-header a.post-user::before {
+        width: 24px;
+        height: 24px;
+        font-size: 0.68rem;
+    }
+
+    .post-header time {
+        padding: 2px 7px;
+        font-size: 0.66rem;
+    }
+
+    .post-image-area {
+        min-height: 160px;
+        margin: 10px;
+        border-radius: 14px;
     }
 
     .post-caption {
-        padding: 14px 16px 18px;
+        padding: 0 12px 14px 4px;
+        font-size: 0.86rem;
+        line-height: 1.7;
     }
 
     .post-create {
@@ -194,4 +434,473 @@
         height: 54px;
         font-size: 1.8rem;
     }
+}
+
+/* --- ダークモード調整（ホーム） --- */
+:root.dark-mode .post-caption {
+    color: #ead9e3;
+}
+
+:root.dark-mode .feed-label {
+    color: #ff7ab8;
+}
+
+:root.dark-mode .empty-posts {
+    background: rgba(36, 36, 43, 0.7);
+}
+
+:root.dark-mode .post-create {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+:root.dark-mode .post-header a.post-user::before {
+    border-color: var(--color-surface);
+}
+
+/* =========================================
+   新規投稿画面：投稿フォームのスタイル
+   ========================================= */
+
+.post-form-section {
+    max-width: 600px;
+    margin: 8px auto 0;
+    padding: 30px 30px 32px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.post-form-section h1 {
+    margin: 0 0 22px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--color-text);
+}
+
+.post-form-section h1::before {
+    content: "✎ ";
+    color: var(--pink);
+}
+
+.post-form-section h1::after {
+    content: "写真とひとこと、投稿してみよう";
+    display: block;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+/* --- エラーメッセージ --- */
+.post-form-section .form-alert {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d1176e;
+    background: rgba(255, 46, 151, 0.10);
+    border: 1px solid rgba(255, 46, 151, 0.35);
+    border-radius: 12px;
+}
+
+/* --- フォーム全体 --- */
+.post-form-section form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+}
+
+.form-field label {
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+}
+
+.post-form-section .form-field label::before {
+    content: "✦ ";
+    color: var(--pink);
+}
+
+.post-form-section .form-field label::after {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.post-form-section .form-field:has(input[type="file"]) label::after {
+    content: " ・ 必須";
+}
+
+.post-form-section .form-field + .form-field label::after {
+    content: " ・ 200文字まで ・ 必須";
+}
+
+.post-form-section .form-field:has(input[type="file"])::after {
+    content: "※ 画像を 1 枚選んでください";
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+/* --- 画像を選ぶ欄 --- */
+.form-field input[type="file"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    background: var(--gradient-soft);
+    border: 2px dashed rgba(255, 46, 151, 0.4);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.form-field input[type="file"]:hover {
+    border-color: var(--pink);
+}
+
+.form-field input[type="file"]:focus-visible {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(255, 46, 151, 0.15);
+}
+
+.form-field input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--gradient-accent);
+    border: none;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 12px rgba(255, 46, 151, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input[type="file"]::file-selector-button:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+    box-shadow: 0 6px 14px rgba(27, 31, 42, 0.18);
+}
+
+.form-field input[type="file"]::file-selector-button:active {
+    transform: scale(0.96);
+}
+
+/* --- 投稿文を書く欄 --- */
+.form-field textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.form-field textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.75;
+}
+
+.form-field textarea:hover {
+    border-color: rgba(255, 46, 151, 0.4);
+}
+
+.form-field textarea:focus {
+    outline: none;
+    background: var(--color-surface);
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(255, 46, 151, 0.15);
+}
+
+/* --- 投稿ボタン --- */
+.post-form-section .primary-button {
+    width: 100%;
+    margin-top: 4px;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background: var(--gradient-accent);
+    border: none;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 8px 20px rgba(255, 46, 151, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-form-section .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(27, 31, 42, 0.22);
+}
+
+.post-form-section .primary-button:active {
+    transform: scale(0.97);
+}
+
+.post-form-section .primary-button:focus-visible {
+    outline: 3px solid rgba(255, 46, 151, 0.45);
+    outline-offset: 3px;
+}
+
+/* --- スマホ向け調整 --- */
+@media (max-width: 600px) {
+    .post-form-section {
+        margin-top: 0;
+        padding: 22px 18px 24px;
+        border-radius: 20px;
+    }
+
+    .post-form-section h1 {
+        margin-bottom: 18px;
+        font-size: 1.25rem;
+    }
+
+    .post-form-section form {
+        gap: 16px;
+    }
+
+    .form-field input[type="file"] {
+        padding: 12px;
+        font-size: 0.82rem;
+    }
+
+    .form-field input[type="file"]::file-selector-button {
+        margin-right: 8px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+
+    .form-field textarea {
+        min-height: 130px;
+    }
+}
+
+/* =========================================
+   投稿したときの演出
+   （チャットの演出に似せて、色と動きを少し変えています）
+   ========================================= */
+
+/* --- 投稿ボタン：押すと縮んで傾き、オレンジの輪が広がる --- */
+@keyframes post-button-press {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    30% {
+        transform: scale(0.88) rotate(3deg);
+        box-shadow: 0 0 0 12px rgba(255, 138, 0, 0.28),
+                    0 0 32px rgba(255, 170, 0, 0.75);
+    }
+    65% {
+        transform: scale(1.06) rotate(-1.5deg);
+    }
+    100% {
+        transform: scale(0.97) rotate(0deg);
+        box-shadow: 0 0 0 8px rgba(255, 138, 0, 0.2),
+                    0 8px 20px rgba(255, 138, 0, 0.4);
+    }
+}
+
+/* 金色の光が右から左へさっと横切る */
+@keyframes post-button-shine {
+    0% {
+        right: -70%;
+    }
+    100% {
+        right: 130%;
+    }
+}
+
+/* --- 入力欄：送信ボタンを押すと、小さく左右に揺れてオレンジの輪が広がる --- */
+@keyframes post-textarea-pulse {
+    0% {
+        transform: rotate(0deg) scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 138, 0, 0.55),
+                    0 0 0 0 rgba(255, 201, 60, 0.4);
+    }
+    30% {
+        transform: rotate(-0.6deg) scale(0.995);
+        border-color: #ff8a00;
+        box-shadow: 0 0 0 10px rgba(255, 201, 60, 0.25),
+                    0 0 28px rgba(255, 138, 0, 0.5);
+    }
+    65% {
+        transform: rotate(0.5deg) scale(1.005);
+    }
+    100% {
+        transform: rotate(0deg) scale(1);
+        box-shadow: 0 0 0 4px rgba(255, 46, 151, 0.15),
+                    0 0 0 0 rgba(255, 201, 60, 0);
+    }
+}
+
+/* 入力中はオレンジの光がゆっくり脈打つ */
+@keyframes post-textarea-glow {
+    from {
+        box-shadow: 0 0 0 4px rgba(255, 138, 0, 0.18),
+                    0 0 10px rgba(255, 138, 0, 0.25);
+    }
+    to {
+        box-shadow: 0 0 0 5px rgba(255, 201, 60, 0.28),
+                    0 0 20px rgba(255, 138, 0, 0.45);
+    }
+}
+
+/* --- 画像を選ぶ欄：送信ボタンを押すと、左右にぷるぷる揺れる --- */
+@keyframes post-file-pulse {
+    0% {
+        transform: translateX(0) rotate(0deg);
+        box-shadow: 0 0 0 0 rgba(255, 201, 60, 0.5);
+    }
+    25% {
+        transform: translateX(-3px) rotate(-0.4deg);
+        border-color: #ff8a00;
+        box-shadow: 0 0 0 8px rgba(255, 201, 60, 0.22),
+                    0 0 24px rgba(255, 138, 0, 0.45);
+    }
+    50% {
+        transform: translateX(3px) rotate(0.4deg);
+    }
+    75% {
+        transform: translateX(-2px) rotate(-0.2deg);
+    }
+    100% {
+        transform: translateX(0) rotate(0deg);
+        box-shadow: 0 0 0 0 rgba(255, 201, 60, 0);
+    }
+}
+
+/* --- 投稿ボタン --- */
+.post-form-section .primary-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.post-form-section .primary-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -70%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 236, 160, 0.75), transparent);
+    transform: skewX(20deg);
+    pointer-events: none;
+}
+
+.post-form-section .primary-button:hover::before {
+    animation: post-button-shine 0.65s ease;
+}
+
+.post-form-section .primary-button:active {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 8px rgba(255, 138, 0, 0.22),
+                0 0 28px rgba(255, 170, 0, 0.65);
+    animation: post-button-press 0.4s ease-out;
+}
+
+/* --- 入力欄 --- */
+.post-form-section .form-field textarea:focus {
+    animation: post-textarea-glow 1.2s ease-in-out infinite alternate;
+}
+
+.post-form-section:has(.primary-button:active) .form-field textarea {
+    animation: post-textarea-pulse 0.5s ease-out;
+}
+
+.post-form-section:has(.primary-button:active) .form-field input[type="file"] {
+    animation: post-file-pulse 0.5s ease-out;
+}
+
+/* =========================================
+   ホームに新しい投稿が表示されるときの演出
+   ========================================= */
+
+@keyframes post-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes newest-post-in {
+    0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.9) rotate(-2deg);
+    }
+    55% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.025) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+/* シャッターのような一瞬の白いフラッシュ */
+@keyframes photo-flash {
+    0% {
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.95;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 投稿直後だけ再生する演出。
+   通常のホーム表示では動かず、.post-list に「just-posted」クラスが
+   付いているときだけアニメーションします。 */
+.post-list.just-posted .post-card {
+    animation: post-card-in 0.45s ease-out backwards;
+}
+
+/* いちばん上の投稿（新しい投稿）を弾むように表示 */
+.post-list.just-posted .post-card:first-child {
+    animation: newest-post-in 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.post-list.just-posted .post-card:first-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at 50% 40%,
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 236, 170, 0.45) 45%,
+        transparent 75%
+    );
+    opacity: 0;
+    animation: photo-flash 0.9s ease-out 0.1s both;
 }
