@@ -1,0 +1,81 @@
+{% load static %}
+
+{% block extra_style %}
+<link rel="stylesheet" href="{% static 'main/css/login.css' %}">
+{% endblock %}
+
+{% block header_title %}新規登録{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <div class="login-container">
+        <!-- 左側：大きな見出し＆案内 -->
+        <section class="login-hero" aria-label="新規登録のご案内">
+            <div class="login-hero__badge">SIGN UP</div>
+            <h1 class="login-hero__title">
+                アカウントを作って、<br>
+                つながりを始めよう。
+            </h1>
+            <p class="login-hero__subtitle">
+                必要な情報を入力するだけで、すぐに投稿や交流を始められます。
+            </p>
+            <ul class="login-hero__features">
+                <li>ユーザー名とパスワードを設定してかんたん登録</li>
+                <li>登録完了後はそのままホーム画面へ移動</li>
+                <li>後からログイン画面からもいつでもアクセス可能</li>
+            </ul>
+        </section>
+
+        <!-- 右側：会員登録カード＆ログイン導線カード -->
+        <div class="login-sidebar">
+            <section class="login-card" aria-label="会員登録フォーム">
+                <h2 class="login-card__logo">新規登録</h2>
+
+                <form action="{% url 'signup' %}" method="POST" class="login-form" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="login-form__error" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                    <div class="login-form__field">
+                        <label for="{{ field.id_for_label }}" class="login-form__label">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+
+                        {% if field.help_text %}
+                        <div class="login-form__help">
+                            {{ field.help_text|safe }}
+                        </div>
+                        {% endif %}
+
+                        {% if field.errors %}
+                        <div class="login-form__field-error" role="alert">
+                            {% for error in field.errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="login-form__submit">登録する</button>
+                </form>
+            </section>
+
+            <section class="login-signup-card" aria-label="ログイン案内">
+                <p>
+                    すでにアカウントをお持ちですか？
+                    <a href="{% url 'login' %}" class="login-signup-card__link">ログイン</a>
+                </p>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

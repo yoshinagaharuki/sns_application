@@ -1,12 +1,14 @@
+from django.contrib import auth
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 from .models import Chat, ChatRoom, Like, Post, User, Comment
-from .forms import LoginForm
+from .forms import LoginForm,SignUpForm
 
 
 
@@ -218,6 +220,23 @@ class LoginView(auth_views.LoginView):
     authentication_form = LoginForm
     template_name = "main/login.html"
 
-@login_required
-def friends(request):
+def home(request):
     return render(request, "main/home.html")
+
+
+def signup(request):
+    if request.method == "GET":
+        form = SignUpForm()
+    elif request.method == "POST":
+        form = SignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            if user:
+                auth.login(request, user)
+            return redirect("home")
+    context = {"form": form}
+    return render(request, "main/signup.html", context)
+
+
+def login(request):
+    return render(request, "main/login.html")
