@@ -3,6 +3,10 @@
 
 {% block title %}ホーム{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/home.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="post-list">
     {% for post in posts %}
@@ -28,5 +32,5 @@
         </section>
     {% endfor %}
 </div>
-<a href="{% url 'post' %}" class="post-create">+</a>
+<a href="{% url 'post_form' %}" class="post-create">+</a>
 {% endblock %}
