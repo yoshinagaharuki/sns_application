@@ -5,8 +5,9 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-from .models import Chat, ChatRoom, Like, Post, User
+from .models import Chat, ChatRoom, Like, Post, User, Comment
 from .forms import LoginForm
+
 
 
 SORT_CHOICES = {
@@ -19,6 +20,18 @@ SORT_CHOICES = {
 
 @login_required
 def home(request):
+    if request.method == "POST":
+        post_id=request.POST.get("post_id","").strip()
+        comment_text=request.POST.get("comment_text", "").strip()
+        if not comment_text or len(comment_text) > 300:
+            return redirect("home")
+        post=get_object_or_404(Post, pk=post_id)
+        Comment.objects.create(
+                        comment_by=request.user,
+                        comment_to=post,
+                        text=comment_text,
+                        )
+        return redirect("home")
     query = request.GET.get("q", "").strip()
     sort = request.GET.get("sort", "new")
     if sort not in SORT_CHOICES:
