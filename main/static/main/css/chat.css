@@ -305,6 +305,16 @@
     border-radius: var(--radius-card);
 }
 
+/* 空のときのアイコン */
+.empty-users::before,
+.empty-chats::before {
+    content: "💬";
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
 /* --- 送信フォーム --- */
 .chat-form {
     display: flex;
