@@ -59,6 +59,7 @@ def chat_list(request):
         "users": users,
     }
     return render(request, "main/chat_list.html", context)
+    
 @login_required
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)
@@ -133,3 +134,4 @@ def like(request, post_id):
             }
         )
     return redirect("home") 
+
