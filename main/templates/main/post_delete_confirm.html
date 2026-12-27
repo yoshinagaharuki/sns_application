@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}
+
+{% block title %}投稿の削除確認{% endblock %}
+
+{% block content %}
+<section class="delete-confirm">
+    <h1>本当に削除しますか？</h1>
+    <p>{{ post.text }}</p>
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="削除対象の投稿画像">
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">はい、削除する</button>
+        <a href="{% url 'account' request.user.pk %}">キャンセル</a>
+    </form>
+</section>
+{% endblock %}

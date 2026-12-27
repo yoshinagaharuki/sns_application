@@ -59,6 +59,7 @@ def chat_list(request):
         "users": users,
     }
     return render(request, "main/chat_list.html", context)
+    
 @login_required
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)
@@ -100,6 +101,19 @@ def chat_room(request, user_id):
     }
     return render(request, "main/chat_room.html", context)
 
+@login_required
+def post_delete(request, post_id):
+    post = get_object_or_404(Post, pk=post_id, post_by=request.user)
+
+    if request.method == "POST":
+        post.delete()
+        return redirect("account", user_id=request.user.pk)
+
+    context = {
+        "post": post,
+    }
+    return render(request, "main/post_delete_confirm.html", context)
+
 @login_required #POST 以外の方法でアクセスされたときに「405 Method Not Allowed」のエラーを返す
 @require_POST
 def like(request, post_id):
@@ -120,3 +134,4 @@ def like(request, post_id):
             }
         )
     return redirect("home") 
+

@@ -1,0 +1,199 @@
+/* =========================================
+   投稿（新しい投稿）画面のスタイル
+   ・カード型のフォーム
+   ・左に画像選択、右に投稿文＋投稿ボタン
+   ・選択した画像のプレビュー
+   ========================================= */
+
+.post-form-section {
+    padding: 24px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.post-form-section h1 {
+    margin: 0 0 18px;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.post-form-section h1::before {
+    content: "📸 ";
+}
+
+/* エラーメッセージ */
+.post-form-section .form-alert {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d1176e;
+    background: rgba(255, 46, 151, 0.10);
+    border: 1px solid rgba(255, 46, 151, 0.35);
+    border-radius: 12px;
+}
+
+/* フォーム：左に画像、右に投稿文＋ボタン */
+.post-form-section form {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    grid-template-areas:
+        "image text"
+        "image actions";
+    gap: 16px 20px;
+    align-items: start;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-text-muted);
+}
+
+/* --- 画像選択エリア（左） --- */
+.form-field--image {
+    grid-area: image;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    border: 2px dashed rgba(236, 72, 153, 0.45);
+    border-radius: 16px;
+    background: var(--gradient-soft);
+    min-height: 260px;
+}
+
+.form-field--image::before {
+    content: "🖼";
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.form-field--image input[type="file"] {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+}
+
+.form-field--image input[type="file"]::file-selector-button {
+    display: block;
+    margin: 0 auto 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field--image input[type="file"]::file-selector-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.4);
+}
+
+/* 選択した画像のプレビュー */
+.preview-image {
+    display: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    box-shadow: var(--shadow-card);
+}
+
+/* 画像が選ばれたら、アイコンとラベルを隠してプレビューを主役にする
+   （「ファイルを選択」ボタンは残すので、画像を選び直せます） */
+.form-field--image:has(.preview-image[src])::before,
+.form-field--image:has(.preview-image[src]) > label {
+    display: none;
+}
+
+/* --- 投稿文エリア（右） --- */
+.form-field--text {
+    grid-area: text;
+}
+
+.form-field--text textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px 14px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-field--text textarea:focus {
+    outline: none;
+    border-color: #ec4899;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+}
+
+/* --- 投稿ボタン --- */
+.post-form-section .primary-button {
+    grid-area: actions;
+    justify-self: end;
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-form-section .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45);
+}
+
+.post-form-section .primary-button:active {
+    transform: scale(0.96);
+}
+
+/* スマホ向け（1列に積む） */
+@media (max-width: 600px) {
+    .post-form-section {
+        padding: 18px;
+    }
+
+    .post-form-section form {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "image"
+            "text"
+            "actions";
+        gap: 16px;
+    }
+
+    .form-field--image {
+        min-height: 200px;
+    }
+
+    .post-form-section .primary-button {
+        justify-self: stretch;
+        width: 100%;
+    }
+}
