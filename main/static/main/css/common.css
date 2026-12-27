@@ -221,6 +221,29 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
+/* --- 本文へスキップ（キーボード操作時だけ表示） --- */
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    z-index: 100;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card-hover);
+    transform: translate(-50%, -160%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translate(-50%, 0);
+    outline: 3px solid rgba(255, 46, 151, 0.45);
+    outline-offset: 2px;
+}
+
 /* --- スクロールバー --- */
 * {
     scrollbar-width: thin;

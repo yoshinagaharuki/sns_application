@@ -1,11 +1,11 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="ja">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %} sns_application {% endblock title %}</title> 
+        <meta name="description" content="写真とひとことをみんなでシェアできるSNSアプリ sns_application">
+        <title>{% block title %} sns_application {% endblock title %}</title>
         <link rel="stylesheet" href="{% static 'main/css/common.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/chat.css' %}">
@@ -16,25 +16,26 @@
         {% block extra_style %}{% endblock %}
     </head>
     <body>
+        <a class="skip-link" href="#main-content">本文へスキップ</a>
         <div class="sky-decoration" aria-hidden="true"></div>
         <header class="site-header">
             <a href="{% url 'home' %}" class="site-logo">
                 <span class="site-logo-mark" aria-hidden="true">✦</span>
                 <span class="site-logo-text">sns_application</span>
             </a>
-            <button type="button" class="settings-button" id="settings-button">設定</button>
-            <div class="settings-menu" id="settings-menu" hidden>
+            <button type="button" class="settings-button" id="settings-button" aria-controls="settings-menu">設定</button>
+            <div class="settings-menu" id="settings-menu" role="group" aria-label="表示設定" hidden>
                 <label class="theme-setting">
                     <span>ダークモード</span>
                     <input type="checkbox" id="theme-toggle">
                 </label>
             </div>
         </header>
-        <main class="site-main">
+        <main class="site-main" id="main-content" tabindex="-1">
             {% block content %}{% endblock %}
         </main>
         <footer class="site-footer">
-            <nav class="footer-nav">
+            <nav class="footer-nav" aria-label="メインメニュー">
                 <a href="{% url 'home' %}">ホーム</a>
                 <a href="{% url 'account' request.user.pk %}" class="nav-account">アカウント</a>
                 <a href="{% url 'chat_list' %}">チャット</a>
