@@ -18,7 +18,7 @@
 
     <div class="chat-user-list" id="chat-user-list">
         {% for user in users %}
-            <a href="{% url 'chat_room' user.pk %}" class="chat-user">{{ user.username }}</a>
+            <a href="{% url 'chat_room' user.pk %}" class="chat-user">{{ user.username }}さん</a>
         {% empty %}
             {% if keyword %}
                 <p class="empty-users">当てはまるユーザーがいません</p>

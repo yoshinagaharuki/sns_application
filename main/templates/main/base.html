@@ -12,6 +12,7 @@
         <link rel="stylesheet" href="{% static 'main/css/account.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/delete_confirm.css' %}">
         <link rel="stylesheet" href="{% static 'main/css/post_form.css' %}">
+        <link rel="stylesheet" href="{% static 'main/css/search.css' %}">
         {% block extra_style %}{% endblock %}
     </head>
     <body>
@@ -35,7 +36,7 @@
         <footer class="site-footer">
             <nav class="footer-nav">
                 <a href="{% url 'home' %}">ホーム</a>
-                <a href="{% url 'account' request.user.pk %}">アカウント</a>
+                <a href="{% url 'account' request.user.pk %}" class="nav-account">アカウント</a>
                 <a href="{% url 'chat_list' %}">チャット</a>
             </nav>
         </footer>

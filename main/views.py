@@ -1,21 +1,54 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
+from django.db.models import Count
 from django.http import JsonResponse
-from django.urls import reverse
-from .models import Chat, ChatRoom, Post, User, Like
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+from .models import Chat, ChatRoom, Like, Post, User
+
+SORT_CHOICES = {
+    "new": "新しい順",
+    "old": "古い順",
+    "popular": "いいねが多い順",
+    "popular_today": "今日のいいね順",
+}
+
 
 @login_required
 def home(request):
-    posts = Post.objects.all()
-    liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
-        "like_to_id", flat=True #いいねしている投稿の id の一覧を作る部分を追加
+    query = request.GET.get("q", "").strip()
+    sort = request.GET.get("sort", "new")
+    if sort not in SORT_CHOICES:
+        sort = "new"
+
+    posts = Post.objects.select_related("post_by").annotate(like_count=Count("likes"))
+
+    if query:
+        posts = posts.filter(text__icontains=query)
+
+    if sort == "old":
+        posts = posts.order_by("post_at")
+    elif sort == "popular":
+        posts = posts.order_by("-like_count", "-post_at")
+    elif sort == "popular_today":
+        today = timezone.localdate()
+        posts = posts.filter(post_at__date=today).order_by("-like_count", "-post_at")
+    else:
+        posts = posts.order_by("-post_at")
+
+    liked_post_ids = set(
+        Like.objects.filter(like_by=request.user).values_list("like_to_id", flat=True)
     )
     context = {
-        "posts" : posts,
-        "liked_post_ids" : liked_post_ids,
+        "posts": posts,
+        "liked_post_ids": liked_post_ids,
+        "query": query,
+        "sort": sort,
+        "sort_label": SORT_CHOICES[sort],
     }
     return render(request, "main/home.html", context)
+
+
 @login_required
 def post_form(request):
     text = ""
@@ -44,15 +77,19 @@ def post_form(request):
         "error": error,
     }
     return render(request, "main/post_form.html", context)
+
+
 @login_required
 def account(request, user_id):
-    account_user=get_object_or_404(User, pk=user_id)
-    posts=Post.objects.filter(post_by=account_user)
-    context={
-        "account_user":account_user,
-        "posts":posts,
+    account_user = get_object_or_404(User, pk=user_id)
+    posts = Post.objects.filter(post_by=account_user)
+    context = {
+        "account_user": account_user,
+        "posts": posts,
     }
     return render(request, "main/account.html", context)
+
+
 @login_required
 def chat_list(request):
     keyword = request.GET.get("q", "").strip()  
@@ -64,7 +101,8 @@ def chat_list(request):
         "keyword": keyword, 
     }
     return render(request, "main/chat_list.html", context)
-    
+
+
 @login_required
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)
@@ -106,6 +144,7 @@ def chat_room(request, user_id):
     }
     return render(request, "main/chat_room.html", context)
 
+
 @login_required
 def post_delete(request, post_id):
     post = get_object_or_404(Post, pk=post_id, post_by=request.user)
@@ -119,18 +158,19 @@ def post_delete(request, post_id):
     }
     return render(request, "main/post_delete_confirm.html", context)
 
-@login_required #POST 以外の方法でアクセスされたときに「405 Method Not Allowed」のエラーを返す
+
+@login_required
 @require_POST
 def like(request, post_id):
-    post = get_object_or_404(Post, pk=post_id) #
-    likes = Like.objects.filter(like_by=request.user) #ログインしているユーザーが、この投稿にしたいいねを取得
+    post = get_object_or_404(Post, pk=post_id)
+    likes = Like.objects.filter(like_by=request.user, like_to=post)
     if likes.exists():
         likes.delete()
-        is_liked=False
+        is_liked = False
     else:
         Like.objects.create(like_by=request.user, like_to=post)
         is_liked = True
-    #JSのデータ型を返す
+
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
         return JsonResponse(
             {
@@ -157,8 +197,8 @@ def user_search(request):
             }
         )
     return JsonResponse({"users" :results})
-    context = {
-        "users": users,
-        "keyword": keyword, 
-    }
-    return render(request, "main/chat_list.html", context)
+    # context = {
+    #     "users": users,
+    #     "keyword": keyword, 
+    # }
+    # return render(request, "main/chat_list.html", context)
