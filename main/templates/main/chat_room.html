@@ -38,6 +38,7 @@
         <div class="form-field">
             <label for="text">メッセージ</label>
             <textarea id="text" name="text" maxlength="500" required>{{ text }}</textarea>
+            <output class="char-counter" id="chat-text-counter" for="text" data-maxlength="500">0 / 500</output>
         </div>
 
         <button type="submit" class="primary-button">送信する</button>
