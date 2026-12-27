@@ -1,12 +1,19 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-from .models import Chat, ChatRoom, Post, User
+from django.views.decorators.http import require_POST
+from django.http import JsonResponse
+from django.urls import reverse
+from .models import Chat, ChatRoom, Post, User, Like
 
 @login_required
 def home(request):
     posts = Post.objects.all()
+    liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
+        "like_to_id", flat=True #いいねしている投稿の id の一覧を作る部分を追加
+    )
     context = {
-        "posts" : posts
+        "posts" : posts,
+        "liked_post_ids" : liked_post_ids,
     }
     return render(request, "main/home.html", context)
 @login_required
@@ -48,11 +55,16 @@ def account(request, user_id):
     return render(request, "main/account.html", context)
 @login_required
 def chat_list(request):
+    keyword = request.GET.get("q", "").strip()  
     users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    if keyword:
+        users = users.filter(username__icontains=keyword)
     context = {
         "users": users,
+        "keyword": keyword, 
     }
     return render(request, "main/chat_list.html", context)
+    
 @login_required
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)
@@ -93,3 +105,60 @@ def chat_room(request, user_id):
         "error": error,
     }
     return render(request, "main/chat_room.html", context)
+
+@login_required
+def post_delete(request, post_id):
+    post = get_object_or_404(Post, pk=post_id, post_by=request.user)
+
+    if request.method == "POST":
+        post.delete()
+        return redirect("account", user_id=request.user.pk)
+
+    context = {
+        "post": post,
+    }
+    return render(request, "main/post_delete_confirm.html", context)
+
+@login_required #POST 以外の方法でアクセスされたときに「405 Method Not Allowed」のエラーを返す
+@require_POST
+def like(request, post_id):
+    post = get_object_or_404(Post, pk=post_id) #
+    likes = Like.objects.filter(like_by=request.user) #ログインしているユーザーが、この投稿にしたいいねを取得
+    if likes.exists():
+        likes.delete()
+        is_liked=False
+    else:
+        Like.objects.create(like_by=request.user, like_to=post)
+        is_liked = True
+    #JSのデータ型を返す
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+                "is_liked": is_liked,
+                "like_count": post.likes.count(),
+            }
+        )
+    return redirect("home") 
+
+@login_required
+def user_search(request):
+    keyword = request.GET.get("q", "").strip()  
+    users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    if keyword:
+        users = users.filter(username__icontains=keyword)
+
+    results = []
+
+    for user in users:
+        results.append(
+            {
+                "username": user.username,
+                "url": reverse("chat_room", args=[user.pk]),
+            }
+        )
+    return JsonResponse({"users" :results})
+    context = {
+        "users": users,
+        "keyword": keyword, 
+    }
+    return render(request, "main/chat_list.html", context)

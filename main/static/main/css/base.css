@@ -79,14 +79,14 @@
 /* --- 投稿カード --- */
 .post-card {
     position: relative;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
         "image header"
         "image caption";
-    align-items: start;
-    min-height: 260px;
-    overflow: visible;
+    align-items: stretch;
     background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -112,14 +112,14 @@
     box-shadow: var(--shadow-card-hover);
 }
 
-/* --- カード上部（ユーザー名・日時） --- */
+/* --- カード右上部（ユーザー名・日時） --- */
 .post-header {
     grid-area: header;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 10px;
-    padding: 18px 22px 10px 6px;
+    padding: 14px 16px 8px;
 }
 
 .post-header a.post-user {
@@ -179,17 +179,13 @@
 /* --- 投稿画像（左側） --- */
 .post-image-area {
     grid-area: image;
-    align-self: stretch;
     position: relative;
-    min-height: 232px;
-    margin: 14px;
-    overflow: hidden;
+    align-self: start;
+    aspect-ratio: 1 / 1;
     background: var(--gradient-soft);
-    border-radius: 18px;
-    box-shadow: 0 4px 14px rgba(27, 31, 42, 0.08);
 }
 
-.post-image {
+.post-card img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -205,49 +201,13 @@
     transform: scale(1.04);
 }
 
-/* ホームの投稿にカーソルを置くと、カードの外側で星がきらめく */
-.post-header::before,
-.post-header::after {
-    content: "✦";
-    position: absolute;
-    z-index: 4;
-    line-height: 1;
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(0.4) rotate(0deg);
-}
-
-.post-header::before {
-    top: -12px;
-    right: 22px;
-    font-size: 0.95rem;
-    color: var(--gold);
-    text-shadow: -40px 8px 0 #ff7ac0, -90px 4px 0 #c4b5fd;
-}
-
-.post-header::after {
-    bottom: -12px;
-    left: 22px;
-    font-size: 0.8rem;
-    color: #ff7ac0;
-    text-shadow: 30px 8px 0 var(--gold), 74px -2px 0 #c4b5fd;
-}
-
-.post-card:hover .post-header::before {
-    animation: sparkle-twinkle 0.9s ease-in-out infinite;
-}
-
-.post-card:hover .post-header::after {
-    animation: sparkle-twinkle 0.9s ease-in-out 0.3s infinite;
-}
-
 /* --- キャプション（右側） --- */
 .post-caption {
     grid-area: caption;
     margin: 0;
-    padding: 0 22px 20px 6px;
-    font-size: 0.95rem;
-    line-height: 1.8;
+    padding: 4px 16px 16px;
+    font-size: 1.05rem;
+    line-height: 1.7;
     color: #4a2438;
     overflow-wrap: anywhere;
 }
@@ -395,36 +355,12 @@
     }
 
     .post-header {
-        gap: 4px 6px;
-        padding: 12px 12px 6px 4px;
-    }
-
-    .post-header a.post-user {
-        gap: 6px;
-        font-size: 0.9rem;
-    }
-
-    .post-header a.post-user::before {
-        width: 24px;
-        height: 24px;
-        font-size: 0.68rem;
-    }
-
-    .post-header time {
-        padding: 2px 7px;
-        font-size: 0.66rem;
-    }
-
-    .post-image-area {
-        min-height: 160px;
-        margin: 10px;
-        border-radius: 14px;
+        padding: 12px 12px 6px;
     }
 
     .post-caption {
-        padding: 0 12px 14px 4px;
-        font-size: 0.86rem;
-        line-height: 1.7;
+        padding: 2px 12px 14px;
+        font-size: 1rem;
     }
 
     .post-create {
