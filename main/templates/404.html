@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ページが見つかりません</title>
+    <link rel="stylesheet" href="{% static 'main/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/error.css' %}">
+</head>
+<body>
+    <main class="error-page">
+        <p class="error-code">404</p>
+        <h1 class="error-title">ページが見つかりませんでした</h1>
+        <p class="error-message">お探しのページは存在しないか、移動した可能性があります。</p>
+        <a href="{% url 'home' %}" class="error-button">ホームに戻る</a>
+    </main>
+</body>
+</html>
