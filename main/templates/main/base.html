@@ -34,6 +34,7 @@
         <main class="site-main">
             {% block content %}{% endblock %}
         </main>
+        {% if user.is_authenticated %}
         <footer class="site-footer">
             <nav class="footer-nav">
                 <a href="{% url 'home' %}">ホーム</a>
@@ -41,6 +42,7 @@
                 <a href="{% url 'chat_list' %}">チャット</a>
             </nav>
         </footer>
+        {% endif %}
 
         <script src="{% static 'main/js/base.js' %}"></script>
         {% block extra_js %}{% endblock %}
