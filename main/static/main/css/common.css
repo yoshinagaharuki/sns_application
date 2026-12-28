@@ -663,6 +663,54 @@ button:focus-visible {
     }
 }
 
+/* --- ページの先頭へ戻るボタン --- */
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 96px;
+    z-index: 54;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--pink);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                border-color 0.2s ease, background 0.2s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    background: var(--gradient-soft);
+    border-color: rgba(255, 46, 151, 0.45);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.back-to-top:active {
+    transform: translateY(0) scale(0.94);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid rgba(255, 46, 151, 0.45);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .back-to-top {
+        right: 12px;
+        bottom: 150px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+}
+
 /* --- ホバー時のスパークル演出 --- */
 @keyframes sparkle-twinkle {
     0%,

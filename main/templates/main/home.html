@@ -11,9 +11,18 @@
 
 <script src="{% static 'main/js/relative_time.js' %}"></script>
 <script src="{% static 'main/js/like.js' %}"></script>
+<script src="{% static 'main/js/fullscreen.js' %}"></script>
 {% endblock %}
 
 {% block content %}
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="form-alert comment-alert">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
 <form method="get" action="{% url 'home' %}" class="search-form">
     <input
         type="search"
@@ -28,6 +37,8 @@
         <option value="old"{% if sort == "old" %} selected{% endif %}>古い順</option>
         <option value="popular"{% if sort == "popular" %} selected{% endif %}>いいねが多い順</option>
         <option value="popular_today"{% if sort == "popular_today" %} selected{% endif %}>今日のいいね順</option>
+        <option value="comments"{% if sort == "comments" %} selected{% endif %}>コメントが多い順</option>
+        <option value="comments_today"{% if sort == "comments_today" %} selected{% endif %}>今日のコメントが多い順</option>
     </select>
     <button type="submit" class="search-button">検索</button>
     {% if query or sort != "new" %}
@@ -70,6 +81,10 @@
             </form>
 
             <section class="post-comments">
+                <h3 class="comments-title">
+                    コメント
+                    <span class="comments-count">{{ post.comments.count }}</span>
+                </h3>
                 <div class="comment-list">
                     {% for comment in post.comments.all %}
                         <article class="comment">
@@ -78,6 +93,13 @@
                                 <time datetime="{{ comment.comment_at|date:'c' }}" class="comment-time">
                                     {{ comment.comment_at|date:"Y年n月j日 H:i" }}
                                 </time>
+                                {% if comment.comment_by == request.user %}
+                                    <form method="post" action="" class="comment-delete-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="delete_comment_id" value="{{ comment.pk }}">
+                                        <button type="submit" class="comment-delete-button" aria-label="コメントを削除">削除</button>
+                                    </form>
+                                {% endif %}
                             </div>
                             <p class="comment-text">{{ comment.text|linebreaksbr }}</p>
                         </article>
@@ -94,7 +116,6 @@
                         <textarea
                             id="comment-text-{{ post.pk }}"
                             name="comment_text"
-                            maxlength="300"
                             placeholder="コメントを書く..."
                             required
                         ></textarea>
@@ -120,4 +141,9 @@
     {% endfor %}
 </div>
 <a href="{% url 'post' %}" class="post-create">投稿する</a>
+
+<div class="fullscreen" id="fullscreen" hidden>
+    <button type="button" class="fullscreen-close" aria-label="拡大表示を閉じる">×</button>
+    <img class="fullscreen-image" id="fullscreen-image" src="" alt="">
+</div>
 {% endblock %}

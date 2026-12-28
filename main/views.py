@@ -1,4 +1,4 @@
-from django.contrib import auth
+from django.contrib import auth, messages
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
@@ -17,29 +17,39 @@ SORT_CHOICES = {
     "old": "古い順",
     "popular": "いいねが多い順",
     "popular_today": "今日のいいね順",
+    "comments": "コメントが多い順",
+    "comments_today": "今日のコメントが多い順"
 }
 
 
 @login_required
 def home(request):
+    comment_error = None
+    comment_error_post_id = None
     if request.method == "POST":
-        post_id=request.POST.get("post_id","").strip()
+        delete_comment_id = request.POST.get("delete_comment_id")
+        if delete_comment_id:
+            Comment.objects.filter(pk=delete_comment_id, comment_by=request.user).delete()
+            return redirect ("home")
+        post_id=int(request.POST.get("post_id","0"))
         comment_text=request.POST.get("comment_text", "").strip()
         if not comment_text or len(comment_text) > 300:
+            messages.error(request, "コメントは300文字以内にしてください")
             return redirect("home")
-        post=get_object_or_404(Post, pk=post_id)
-        Comment.objects.create(
-                        comment_by=request.user,
-                        comment_to=post,
-                        text=comment_text,
-                        )
-        return redirect("home")
+        else:
+            post=get_object_or_404(Post, pk=post_id)
+            Comment.objects.create(
+                            comment_by=request.user,
+                            comment_to=post,
+                            text=comment_text,
+                            )
+            return redirect("home")
     query = request.GET.get("q", "").strip()
     sort = request.GET.get("sort", "new")
     if sort not in SORT_CHOICES:
         sort = "new"
 
-    posts = Post.objects.select_related("post_by").annotate(like_count=Count("likes"))
+    posts = Post.objects.select_related("post_by").annotate(like_count=Count("likes", distinct=True), comment_count=Count("comments", distinct=True))
 
     if query:
         posts = posts.filter(text__icontains=query)
@@ -51,6 +61,11 @@ def home(request):
     elif sort == "popular_today":
         today = timezone.localdate()
         posts = posts.filter(post_at__date=today).order_by("-like_count", "-post_at")
+    elif sort == "comments":
+        posts = posts.order_by("-comment_count", "-post_at")
+    elif sort == "comments_today":
+        today = timezone.localdate()
+        posts = posts.filter(post_at__date=today).order_by("-comment_count", "-post_at")
     else:
         posts = posts.order_by("-post_at")
 
@@ -63,6 +78,8 @@ def home(request):
         "query": query,
         "sort": sort,
         "sort_label": SORT_CHOICES[sort],
+        "comment_error": comment_error,
+        "comment_error_post_id": comment_error_post_id,
     }
     return render(request, "main/home.html", context)
 

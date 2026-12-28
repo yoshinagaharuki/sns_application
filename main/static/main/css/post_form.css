@@ -147,6 +147,48 @@
     box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
 }
 
+/* --- フォームの操作ボタン --- */
+.form-actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    transition: color 0.2s ease, background 0.2s ease,
+                border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cancel-button:hover {
+    color: var(--pink);
+    background: var(--gradient-soft);
+    border-color: rgba(236, 72, 153, 0.45);
+    transform: translateY(-1px);
+}
+
+.cancel-button:active {
+    transform: scale(0.97);
+}
+
+.cancel-button:focus-visible {
+    outline: 3px solid rgba(236, 72, 153, 0.45);
+    outline-offset: 3px;
+}
+
 /* --- 投稿ボタン --- */
 .post-form-section .primary-button {
     grid-area: actions;
@@ -190,6 +232,15 @@
 
     .form-field--image {
         min-height: 200px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-button {
+        width: 100%;
     }
 
     .post-form-section .primary-button {
