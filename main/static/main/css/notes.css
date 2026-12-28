@@ -4,9 +4,6 @@
    ========================================= */
 
 .notes-page {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 24px 16px 80px;
     font-family: var(--font-sans);
     color: var(--color-text);
 }
@@ -363,10 +360,6 @@ button:active {
 
 /* --- スマホ向け調整 --- */
 @media (max-width: 600px) {
-    .notes-page {
-        padding: 16px 12px 72px;
-    }
-
     .composer-row,
     .comment-form,
     .search-form {
