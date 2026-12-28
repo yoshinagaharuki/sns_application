@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ノート</title>
+  <link rel="stylesheet" href="{% static 'main/css/common.css' %}">
+  <link rel="stylesheet" href="{% static 'main/css/notes.css' %}">
+</head>
+<body data-csrf-token="{{ csrf_token }}">
+  <div class="notes-page">
+    <header class="notes-header">
+      <h1>24時間ノート</h1>
+      <a href="{% url 'home' %}" class="back-link">ホームへ</a>
+    </header>
+
+    <!-- 投稿フォーム（5〜30文字） -->
+    <section class="note-composer">
+      <form method="post" action="{% url 'note_create' %}">
+        {% csrf_token %}
+        <div class="composer-row">
+          <input
+            type="text"
+            name="text"
+            value="{{ note_text|default:'' }}"
+            placeholder="今思っていることを一言（5〜30文字）"
+            minlength="5"
+            maxlength="30"
+            required
+          >
+          <button type="submit">投稿</button>
+        </div>
+        {% if error %}
+          <p class="error-msg">{{ error }}</p>
+        {% endif %}
+      </form>
+    </section>
+
+    <!-- 検索・並び替え -->
+    <section class="note-toolbar">
+      <form method="get" action="{% url 'notes' %}" class="search-form">
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="同じ気持ちのノートを検索..."
+        >
+        <select name="sort">
+          {% for key, label in sort_choices.items %}
+            <option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">絞り込む</button>
+        {% if query %}
+          <a href="{% url 'notes' %}" class="reset-link">解除</a>
+        {% endif %}
+      </form>
+      <a href="{% url 'notes' %}?sort=random" class="shuffle-btn">🔀 シャッフル</a>
+    </section>
+
+    <!-- 話題のノートランキング（TOP 5） -->
+    <section class="ranking-section">
+      <h2>今話題のノートランキング</h2>
+      {% if ranking_notes %}
+        <ol class="ranking-list">
+          {% for item in ranking_notes %}
+            <li class="ranking-item rank-{{ forloop.counter }}">
+              <span class="rank-badge">{{ forloop.counter }}位</span>
+              <span class="rank-text">「{{ item.text }}」</span>
+              <span class="rank-meta">{{ item.note_by.username }} / ♥ {{ item.like_count }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="empty-msg">まだランキング対象のノートがありません。</p>
+      {% endif %}
+    </section>
+
+    <!-- ノート一覧 -->
+    <section class="notes-feed">
+      <h2>みんなのノート（{{ sort_label }}）</h2>
+      {% if notes %}
+        {% for note in notes %}
+          <article class="note-card" data-note-id="{{ note.pk }}">
+            <div class="note-top">
+              <div class="note-author">
+                <a href="{% url 'account' note.note_by.pk %}">{{ note.note_by.username }}</a>
+                <time>{{ note.note_at|date:"m/d H:i" }}</time>
+              </div>
+              {% if note.note_by == request.user %}
+                <form method="post" action="{% url 'note_delete' note.pk %}" class="inline-form">
+                  {% csrf_token %}
+                  <button type="submit" class="delete-btn" onclick="return confirm('このノートを削除しますか？');">削除</button>
+                </form>
+              {% endif %}
+            </div>
+
+            <p class="note-text">{{ note.text }}</p>
+
+            <div class="note-actions">
+              <button
+                type="button"
+                class="like-btn {% if note.pk in liked_note_ids %}is-liked{% endif %}"
+                data-like-url="{% url 'note_like' note.pk %}"
+              >
+                ♥ <span class="like-count">{{ note.like_count }}</span>
+              </button>
+              <span class="comment-count">💬 {{ note.comments.count }}</span>
+            </div>
+
+            <!-- コメント一覧 -->
+            <div class="note-comments">
+              {% for comment in note.comments.all %}
+                <div class="comment-item">
+                  <strong>{{ comment.comment_by.username }}</strong>: {{ comment.text }}
+                </div>
+              {% endfor %}
+
+              <form method="post" action="{% url 'note_comment' note.pk %}" class="comment-form">
+                {% csrf_token %}
+                <input
+                  type="text"
+                  name="comment_text"
+                  placeholder="コメントを追加（最大200文字）"
+                  maxlength="200"
+                  required
+                >
+                <button type="submit">送信</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="empty-msg">条件に一致する24時間以内のノートはありません。</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <script src="{% static 'main/js/notes.js' %}"></script>
+</body>
+</html>
