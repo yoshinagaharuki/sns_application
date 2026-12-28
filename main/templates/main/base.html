@@ -16,7 +16,7 @@
         <link rel="stylesheet" href="{% static 'main/css/search.css' %}">
         {% block extra_style %}{% endblock %}
     </head>
-    <body>
+    <body data-csrf-token="{{ csrf_token }}">
         <a class="skip-link" href="#main-content">本文へスキップ</a>
         <div class="sky-decoration" aria-hidden="true"></div>
         <header class="site-header">
