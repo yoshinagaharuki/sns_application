@@ -50,7 +50,7 @@ def home(request):
             comment_to=post,
             text=comment_text,
         )
-        return redirect(reverse("home") + f"#post-{post_id}")
+        
     query = request.GET.get("q", "").strip()
     sort = request.GET.get("sort", "new")
     if sort not in SORT_CHOICES:

@@ -33,6 +33,16 @@
                     button.textContent = "👍";
                 }
                 count.textContent = data.like_count;
+                button.classList.remove("is-popping");
+                count.classList.remove("is-popping");
+                void button.offsetWidth;
+                void count.offsetWidth;
+                button.classList.add("is-popping");
+                count.classList.add("is-popping");
+                setTimeout(() => {
+                    button.classList.remove("is-popping");
+                    count.classList.remove("is-popping");
+                }, 500);
             // 通信に失敗したときの処理（catch）と、最後に必ず実行する処理（finally）を追加
             } catch (error) {
                 console.error(error);
