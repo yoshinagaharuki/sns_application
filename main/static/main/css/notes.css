@@ -69,6 +69,27 @@
     text-decoration: underline;
 }
 
+.shuffle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shuffle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.4);
+}
+
 /* --- カード共通 --- */
 .note-composer,
 .note-toolbar,

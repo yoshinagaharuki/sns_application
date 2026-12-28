@@ -23,6 +23,7 @@ SORT_CHOICES = {
 NOTE_SORT_CHOICES = {
     "new": "新しい順",
     "popular": "いいねが多い順",
+    "random": "ランダム順",
 }
 
 
@@ -251,8 +252,11 @@ def notes(request):
 
     if sort == "popular":
         feed_qs = feed_qs.order_by("-like_count", "-note_at")
+    elif sort == "random":
+        feed_qs = feed_qs.order_by("?")
     else:
         feed_qs = feed_qs.order_by("-note_at")
+    
 
     liked_note_ids = set(
         NoteLike.objects.filter(like_by=request.user).values_list("like_to_id", flat=True)
@@ -346,7 +350,7 @@ def note_comment(request, note_id):
             comment_to=note,
             text=comment_text,
         )
-    return redirect("notes")
+    return redirect(request.META.get("HTTP_REFERER") or "notes")
 
 
 class LoginView(auth_views.LoginView):
