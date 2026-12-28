@@ -16,7 +16,7 @@
         <link rel="stylesheet" href="{% static 'main/css/search.css' %}">
         {% block extra_style %}{% endblock %}
     </head>
-    <body>
+    <body id="top">
         <a class="skip-link" href="#main-content">本文へスキップ</a>
         <div class="sky-decoration" aria-hidden="true"></div>
         <header class="site-header">
@@ -46,6 +46,8 @@
             </nav>
         </footer>
         {% endif %}
+
+        <a class="back-to-top" href="#top" aria-label="ページの先頭へ戻る">↑</a>
 
         <script src="{% static 'main/js/base.js' %}"></script>
         <script src="{% static 'main/js/char_counter.js' %}"></script>

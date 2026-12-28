@@ -2,7 +2,7 @@ const counters = document.querySelectorAll(".char-counter");
 counters.forEach((counter) => {
 const targetId = counter.getAttribute("for");
 const textarea = document.getElementById(targetId);
-const max = textarea.maxLength;
+const max = Number(counter.getAttribute("data-maxlength"));
 const update = () => {
 const length = textarea.value.length;
 counter.textContent = length + "/" + max;
